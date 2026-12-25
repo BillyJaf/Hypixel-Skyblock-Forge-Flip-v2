@@ -1,137 +1,262 @@
 import type { QuickStatus } from '../../api/types';
 import type { Filters } from '../context/FilterContext';
-import type { ForgeItem, IngredientItem } from '../types/forge';
+import type {
+  BazaarPrice,
+  ComputedForgeItem,
+  ComputedIngredient,
+  ForgeItem,
+  Ingredient,
+  SellMarket,
+} from '../types/forge';
+import { getEffectiveForgeSeconds } from './time';
 
-export const fillBazaarIngredientPrices = (
-  ingredientItems: IngredientItem[],
-  quickStatuses: QuickStatus[]
-) => {
-  ingredientItems.forEach((ingredientItem) => {
-    for (let quickStatus of quickStatuses) {
-      if (ingredientItem.apiName === quickStatus.productId) {
-        ingredientItem.buyOrderPrice = quickStatus.sellPrice;
-        ingredientItem.instaBuyPrice = quickStatus.buyPrice;
-        break;
-      }
-    }
-    if (ingredientItem.whereToBuy === 'bazaar') {
-      ingredientItem.dataIsFetched = true;
-    }
-  });
-  return ingredientItems;
+const validBazaarPrice = (price: number, orders: number): number | null =>
+  Number.isFinite(price) && price > 0 && orders > 0 ? price : null;
+
+export const normalizeBazaarPrices = (
+  quickStatuses: readonly QuickStatus[]
+): Record<string, BazaarPrice> => {
+  const map: Record<string, BazaarPrice> = {};
+  for (const quickStatus of quickStatuses) {
+    const buyOrderPrice = validBazaarPrice(
+      quickStatus.sellPrice,
+      quickStatus.sellOrders
+    );
+    const instaBuyPrice = validBazaarPrice(
+      quickStatus.buyPrice,
+      quickStatus.buyOrders
+    );
+    map[quickStatus.productId] = {
+      buyOrderPrice,
+      instaBuyPrice,
+      sellOfferPrice: instaBuyPrice,
+      instaSellPrice: buyOrderPrice,
+    };
+  }
+  return map;
 };
 
-export const fillBazaarItemPrices = (
-  forgeItems: ForgeItem[],
-  quickStatuses: QuickStatus[]
-) => {
-  forgeItems.forEach((forgeItem) => {
-    for (let quickStatus of quickStatuses) {
-      if (forgeItem.apiName === quickStatus.productId) {
-        forgeItem.sellOfferPrice = quickStatus.buyPrice;
-        forgeItem.instaSellPrice = quickStatus.sellPrice;
-        forgeItem.dataIsFetched = true;
-        break;
-      }
-    }
-    if (forgeItem.whereToSell === 'bazaar') {
-      forgeItem.dataIsFetched = true;
-    }
-  });
-  return forgeItems;
+export const computeForgeItems = (
+  catalog: readonly ForgeItem[],
+  bazaarPrices: Record<string, BazaarPrice>,
+  auctionLbins: Record<string, number | null>,
+  filters: Filters,
+  bazaarLoaded = true,
+  auctionLoaded = true
+): ComputedForgeItem[] => {
+  return catalog.map((item) =>
+    computeForgeItem(
+      item,
+      bazaarPrices,
+      auctionLbins,
+      filters,
+      bazaarLoaded,
+      auctionLoaded
+    )
+  );
 };
 
-export const fillProfitAndIngredientPrices = (
-  forgeItems: ForgeItem[],
+const computeIngredient = (
+  ingredient: Ingredient,
+  bazaarPrices: Record<string, BazaarPrice>,
+  auctionLbins: Record<string, number | null>,
+  bazaarLoaded: boolean,
+  auctionLoaded: boolean
+): ComputedIngredient => {
+  const { item, quantity } = ingredient;
+
+  if (item.whereToBuy === 'free') {
+    return {
+      quantity,
+      item,
+      instaBuyPrice: 0,
+      buyOrderPrice: 0,
+      dataIsFetched: true,
+    };
+  }
+
+  if (item.whereToBuy === 'purse') {
+    return {
+      quantity,
+      item,
+      instaBuyPrice: 1,
+      buyOrderPrice: 1,
+      dataIsFetched: true,
+    };
+  }
+
+  if (item.whereToBuy === 'bazaar') {
+    const price = bazaarPrices[item.apiName];
+    return {
+      quantity,
+      item,
+      instaBuyPrice: price ? price.instaBuyPrice : null,
+      buyOrderPrice: price ? price.buyOrderPrice : null,
+      dataIsFetched: bazaarLoaded,
+    };
+  }
+
+  const lbin = item.apiName in auctionLbins ? auctionLbins[item.apiName] : null;
+  return {
+    quantity,
+    item,
+    instaBuyPrice: lbin,
+    buyOrderPrice: lbin,
+    dataIsFetched: auctionLoaded,
+  };
+};
+
+const computeForgeItem = (
+  item: ForgeItem,
+  bazaarPrices: Record<string, BazaarPrice>,
+  auctionLbins: Record<string, number | null>,
+  filters: Filters,
+  bazaarLoaded: boolean,
+  auctionLoaded: boolean
+): ComputedForgeItem => {
+  const ingredients = item.ingredients.map((ingredient) =>
+    computeIngredient(
+      ingredient,
+      bazaarPrices,
+      auctionLbins,
+      bazaarLoaded,
+      auctionLoaded
+    )
+  );
+
+  let instaSellPrice: number | null = null;
+  let sellOfferPrice: number | null = null;
+  let dataIsFetched = true;
+
+  if (item.whereToSell === 'bazaar') {
+    const price = bazaarPrices[item.apiName];
+    instaSellPrice = price ? price.instaSellPrice : null;
+    sellOfferPrice = price ? price.sellOfferPrice : null;
+    dataIsFetched = bazaarLoaded;
+  } else if (item.whereToSell === 'auction') {
+    let lbin: number | null = null;
+    if (item.apiName in auctionLbins) {
+      lbin = auctionLbins[item.apiName];
+    } else if (item.displayName in auctionLbins) {
+      lbin = auctionLbins[item.displayName];
+    }
+    instaSellPrice = lbin;
+    sellOfferPrice = lbin;
+    dataIsFetched = auctionLoaded;
+  }
+
+  const ingredientsPrice = calculateIngredientsPrice(ingredients, filters);
+  const profit = calculateProfit(
+    item.secondsToForge,
+    item.whereToSell,
+    instaSellPrice,
+    sellOfferPrice,
+    ingredientsPrice,
+    filters
+  );
+
+  return {
+    displayName: item.displayName,
+    imageName: item.imageName,
+    apiName: item.apiName,
+    whereToSell: item.whereToSell,
+    category: item.category,
+    secondsToForge: item.secondsToForge,
+    ingredients,
+    instaSellPrice,
+    sellOfferPrice,
+    profit,
+    ingredientsPrice,
+    dataIsFetched,
+  };
+};
+
+const calculateIngredientsPrice = (
+  ingredients: readonly ComputedIngredient[],
   filters: Filters
-) => {
-  forgeItems.forEach((forgeItem) => {
-    forgeItem.ingredientsPrice = calculateIngredientPrice(forgeItem, filters);
-    forgeItem.profit = calculateProfit(forgeItem, filters);
-  });
-  return forgeItems;
-};
-
-const calculateIngredientPrice = (forgeItem: ForgeItem, filters: Filters) => {
+): number | null => {
   let price = 0;
-  for (let ingredient of forgeItem.ingredients) {
-    if (filters.buyFrom === 'Buy Order') {
-      if (ingredient.item.buyOrderPrice === null) {
-        return null;
-      }
-      price += ingredient.quantity * ingredient.item.buyOrderPrice;
-    } else {
-      if (ingredient.item.instaBuyPrice === null) {
-        return null;
-      }
-      price += ingredient.quantity * ingredient.item.instaBuyPrice;
+  for (const ingredient of ingredients) {
+    const unitPrice =
+      filters.buyFrom === 'Buy Order'
+        ? ingredient.buyOrderPrice
+        : ingredient.instaBuyPrice;
+    if (unitPrice === null) {
+      return null;
     }
+    price += ingredient.quantity * unitPrice;
   }
   return price;
 };
 
-const calculateProfit = (forgeItem: ForgeItem, filters: Filters) => {
-  let price = 0;
-  const ingredientPrice = calculateIngredientPrice(forgeItem, filters);
-  const quickForgeMultiplier = filters.quickForge ? 0.7 : 1;
-  const coleQuickForgeMultiplier = filters.coleQuickForge ? 0.75 : 1;
-  const timeDivider =
-    filters.sortBy === 'Profit Per Forge'
-      ? 1
-      : (forgeItem.secondsToForge / 3600) *
-        quickForgeMultiplier *
-        coleQuickForgeMultiplier;
+export const getAuctionBinTaxAmount = (sellPrice: number): number => {
+  if (sellPrice <= 0) {
+    return 0;
+  }
+  const listingFeeRate =
+    sellPrice >= 100_000_000 ? 0.025 : sellPrice >= 10_000_000 ? 0.02 : 0.01;
+  const listingFee = sellPrice * listingFeeRate;
+  const claimTax = Math.min(
+    sellPrice * 0.01,
+    Math.max(0, sellPrice - 1_000_000)
+  );
+  return listingFee + claimTax;
+};
 
-  if (ingredientPrice === null) {
+export const getAuctionBinTaxRate = (sellPrice: number): number => {
+  if (sellPrice <= 0) {
+    return 0;
+  }
+  return getAuctionBinTaxAmount(sellPrice) / sellPrice;
+};
+
+const getNetSellPrice = (
+  sellPrice: number,
+  whereToSell: SellMarket,
+  filters: Filters
+): number => {
+  if (whereToSell === 'bazaar') {
+    return sellPrice * (1 - filters.bazaarTaxRate);
+  }
+  if (whereToSell === 'auction' && filters.includeAuctionTax) {
+    return sellPrice - getAuctionBinTaxAmount(sellPrice);
+  }
+  return sellPrice;
+};
+
+const calculateProfit = (
+  secondsToForge: number,
+  whereToSell: SellMarket,
+  instaSellPrice: number | null,
+  sellOfferPrice: number | null,
+  ingredientsPrice: number | null,
+  filters: Filters
+): number | null => {
+  if (ingredientsPrice === null) {
     return null;
   }
 
-  if (filters.sellTo === 'Insta Sell') {
-    if (forgeItem.instaSellPrice === null) {
-      return null;
-    }
-    price = (forgeItem.instaSellPrice - ingredientPrice) / timeDivider;
-  } else {
-    if (forgeItem.sellOfferPrice === null) {
-      return null;
-    }
-    price = (forgeItem.sellOfferPrice - ingredientPrice) / timeDivider;
+  const sellPrice =
+    filters.sellTo === 'Insta Sell' ? instaSellPrice : sellOfferPrice;
+  if (sellPrice === null) {
+    return null;
   }
 
-  return price;
-};
+  const effectiveSeconds = getEffectiveForgeSeconds(
+    secondsToForge,
+    filters.quickForgeLevel,
+    filters.coleQuickForge
+  );
+  if (filters.sortBy !== 'Profit Per Forge' && effectiveSeconds <= 0) {
+    return null;
+  }
 
-export const fillAuctionIngredientPrices = (
-  ingredientItems: IngredientItem[],
-  LBINs: { [displayName: string]: number | null }
-) => {
-  ingredientItems.forEach((ingredientItem) => {
-    if (ingredientItem.apiName in LBINs) {
-      ingredientItem.buyOrderPrice = LBINs[ingredientItem.apiName];
-      ingredientItem.instaBuyPrice = LBINs[ingredientItem.apiName];
-    }
-    if (ingredientItem.whereToBuy === 'auction') {
-      ingredientItem.dataIsFetched = true;
-    }
-  });
-  return ingredientItems;
-};
+  const timeDivider =
+    filters.sortBy === 'Profit Per Forge' ? 1 : effectiveSeconds / 3600;
+  if (timeDivider <= 0) {
+    return null;
+  }
 
-export const fillAuctionItemPrices = (
-  forgeItems: ForgeItem[],
-  LBINs: { [displayName: string]: number | null }
-) => {
-  forgeItems.forEach((forgeItem) => {
-    if (forgeItem.apiName in LBINs) {
-      forgeItem.sellOfferPrice = LBINs[forgeItem.apiName];
-      forgeItem.instaSellPrice = LBINs[forgeItem.apiName];
-    } else if (forgeItem.displayName in LBINs) {
-      forgeItem.sellOfferPrice = LBINs[forgeItem.displayName];
-      forgeItem.instaSellPrice = LBINs[forgeItem.displayName];
-    }
-    if (forgeItem.whereToSell === 'auction') {
-      forgeItem.dataIsFetched = true;
-    }
-  });
-  return forgeItems;
+  const netSellPrice = getNetSellPrice(sellPrice, whereToSell, filters);
+  return (netSellPrice - ingredientsPrice) / timeDivider;
 };

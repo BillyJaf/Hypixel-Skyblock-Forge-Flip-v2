@@ -4,4 +4,4 @@ export type BuyFrom = 'Buy Order' | 'Insta Buy';
 
 export type SellTo = 'Sell Offer' | 'Insta Sell';
 
-export type DataFetch = 'Idle' | 'Fetching' | 'Fetched';
+export type BazaarTaxRate = 0 | 0.0125 | 0.01125 | 0.01;

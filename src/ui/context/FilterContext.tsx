@@ -1,45 +1,44 @@
-import { createContext, useContext, useState } from 'react';
-import { defaultFilters } from '../utils/filters';
-import type { BuyFrom, SellTo, SortBy } from '../types/sort';
+import { useEffect, useMemo, useState } from 'react';
+import { defaultFilters, sanitizeFilters } from '../utils/filters';
+import { FiltersContext, type FilterForm, type Filters } from './useFilters';
 
-export interface Filters {
-  sortBy: SortBy;
-  buyFrom: BuyFrom;
-  sellTo: SellTo;
-  searchItem: string | null;
-  quickForge: boolean;
-  coleQuickForge: boolean;
-  includeBazaarItems: boolean;
-  includeGemstones: boolean;
-  includeReforges: boolean;
-  includeAuctionItems: boolean;
-  includePets: boolean;
-  includeTools: boolean;
-}
+export type { FilterForm, Filters };
 
-export interface FilterForm {
-  filters: Filters;
-  setFilters: (filters: Filters) => void;
-}
+const STORAGE_KEY = 'hypixel-forge-flip-filters-v1';
 
-const FiltersContext = createContext<FilterForm | undefined>(undefined);
+const loadStoredFilters = (): Filters => {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      return defaultFilters;
+    }
+    const parsed: unknown = JSON.parse(raw);
+    return sanitizeFilters(parsed);
+  } catch {
+    return defaultFilters;
+  }
+};
 
 export const FiltersProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const [filters, setFilters] = useState<Filters>(defaultFilters);
+  const [filters, setFilters] = useState<Filters>(loadStoredFilters);
+
+  useEffect(() => {
+    try {
+      const { searchItem, ...persisted } = filters;
+      void searchItem;
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(persisted));
+    } catch {
+      // Ignore storage errors (e.g., private browsing quota)
+    }
+  }, [filters]);
+
+  const contextValue = useMemo(() => ({ filters, setFilters }), [filters]);
 
   return (
-    <FiltersContext.Provider value={{ filters, setFilters }}>
+    <FiltersContext.Provider value={contextValue}>
       {children}
     </FiltersContext.Provider>
   );
-};
-
-export const useFilters = () => {
-  const context = useContext(FiltersContext);
-  if (!context) {
-    throw new Error('No context provided.');
-  }
-  return context;
 };

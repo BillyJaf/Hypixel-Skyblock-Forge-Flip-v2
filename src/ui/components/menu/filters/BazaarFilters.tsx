@@ -23,36 +23,38 @@ const BazaarFilters: React.FC<BazaarFilterToggles> = ({
       control={
         <Switch
           checked={includeBazaarItems}
-          onClick={() => setIncludeBazaarItems(!includeBazaarItems)}
+          onChange={(_, checked) => setIncludeBazaarItems(checked)}
         />
       }
-      label="Include Bazaar Items"
+      label="Bazaar Items"
     />
   );
 
   const toggleIncludeGemstones = (
     <FormControlLabel
       disabled={!includeBazaarItems}
+      sx={{ pl: 2 }}
       control={
         <Switch
           checked={includeGemstones}
-          onClick={() => setIncludeGemstones(!includeGemstones)}
+          onChange={(_, checked) => setIncludeGemstones(checked)}
         />
       }
-      label="Include Gemstones"
+      label="Gemstones"
     />
   );
 
   const toggleIncludeReforges = (
     <FormControlLabel
       disabled={!includeBazaarItems}
+      sx={{ pl: 2 }}
       control={
         <Switch
           checked={includeReforges}
-          onClick={() => setIncludeReforges(!includeReforges)}
+          onChange={(_, checked) => setIncludeReforges(checked)}
         />
       }
-      label="Include Reforges"
+      label="Reforges"
     />
   );
 

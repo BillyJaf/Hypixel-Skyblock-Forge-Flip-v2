@@ -6,22 +6,23 @@ import {
   BEACON_IV_INGREDIENT,
   BEJEWELED_HANDLE_INGREDIENT,
   BLUE_GOBLIN_EGG_INGREDIENT,
+  CAGED_WISP_INGREDIENT,
   CHISEL_INGREDIENT,
   CLAW_FOSSIL_INGREDIENT,
   CLUBBED_FOSSIL_INGREDIENT,
   COIN_INGREDIENT,
-  CONTROL_SWITCH_INGREDIENT,
   CORLEONITE_INGREDIENT,
   DIVAN_FRAGMENT_INGREDIENT,
-  DIVANS_ALLOY_IGNREDIENT,
+  DIVANS_ALLOY_INGREDIENT,
   DRILL_MOTOR_INGREDIENT,
-  ELECTRON_TRANSMITTER_INGREDIENT,
   ENCHANTED_COAL_BLOCK_INGREDIENT,
   ENCHANTED_COBBLESTONE_INGREDIENT,
   ENCHANTED_DIAMOND_BLOCK_INGREDIENT,
-  ENCHANTED_GLACTIE_INGREDIENT,
+  ENCHANTED_EMERALD_BLOCK_INGREDIENT,
+  ENCHANTED_EMERALD_INGREDIENT,
+  ENCHANTED_ENDER_PEARL_INGREDIENT,
+  ENCHANTED_GLACITE_INGREDIENT,
   ENCHANTED_GOLD_BLOCK_INGREDIENT,
-  ENCHANTED_GOLD_INGREDIENT,
   ENCHANTED_HARD_STONE_INGREDIENT,
   ENCHANTED_IRON_BLOCK_INGREDIENT,
   ENCHANTED_LAPIS_LAZULI_INGREDIENT,
@@ -30,6 +31,7 @@ import {
   ENCHANTED_TITANIUM_INGREDIENT,
   ENCHANTED_TUNGSTEN_INGREDIENT,
   ENCHANTED_UMBER_INGREDIENT,
+  EVERBURNING_FLAME_INGREDIENT,
   FINE_AMBER_GEMSTONE_INGREDIENT,
   FINE_AMETHYST_GEMSTONE_INGREDIENT,
   FINE_AQUAMARINE_GEMSTONE_INGREDIENT,
@@ -39,7 +41,6 @@ import {
   FINE_PERIDOT_GEMSTONE_INGREDIENT,
   FINE_RUBY_GEMSTONE_INGREDIENT,
   FINE_SAPPHIRE_GEMSTONE_INGREDIENT,
-  FINE_TOPAZ_GEMSTONE_INGREDIENT,
   FLAWLESS_AMBER_GEMSTONE_INGREDIENT,
   FLAWLESS_AMETHYST_GEMSTONE_INGREDIENT,
   FLAWLESS_AQUAMARINE_GEMSTONE_INGREDIENT,
@@ -53,17 +54,19 @@ import {
   FLAWLESS_SAPPHIRE_GEMSTONE_INGREDIENT,
   FLAWLESS_TOPAZ_GEMSTONE_INGREDIENT,
   FOOTPRINT_FOSSIL_INGREDIENT,
-  FTX_3070_INGREDIENT,
   FUEL_CANISTER_INGREDIENT,
   GEMSTONE_DRILL_LT522_INGREDIENT,
   GEMSTONE_FUEL_TANK_INGREDIENT,
   GEMSTONE_MIXTURE_INGREDIENT,
   GLACITE_AMALGAMATION_INGREDIENT,
   GLACITE_JEWEL_INGREDIENT,
+  GLACITE_LANTERN_INGREDIENT,
   GLACITE_PLATED_CHISEL_INGREDIENT,
   GLOSSY_GEMSTONE_INGREDIENT,
   GOBLIN_EGG_INGREDIENT,
+  GOBLIN_OMELETTE_INGREDIENT,
   GOLDEN_PLATE_INGREDIENT,
+  GOLEMHEART_LANTERN_INGREDIENT,
   GREEN_GOBLIN_EGG_INGREDIENT,
   HELIX_FOSSIL_INGREDIENT,
   MAGMA_CORE_INGREDIENT,
@@ -73,12 +76,19 @@ import {
   MITHRIL_DRILL_SXR226_INGREDIENT,
   MITHRIL_GAUNTLET_INGREDIENT,
   MITHRIL_INFUSED_FUEL_TANK_INGREDIENT,
+  MITHRIL_INGREDIENT,
+  MITHRIL_LANTERN_INGREDIENT,
   MITHRIL_NECKLACE_INGREDIENT,
   MITHRIL_PLATE_INGREDIENT,
   MITHRIL_PLATED_DRILL_ENGINE_INGREDIENT,
   PERFECT_OPAL_GEMSTONE_INGREDIENT,
   PERFECT_PLATE_INGREDIENT,
   PERFECT_SAPPHIRE_GEMSTONE_INGREDIENT,
+  PERFECT_AMBER_GEMSTONE_INGREDIENT,
+  PERFECT_RUBY_GEMSTONE_INGREDIENT,
+  POWDER_OF_ONE_INGREDIENT,
+  POWDER_OF_THE_FEW_INGREDIENT,
+  PRECURSOR_APPARATUS_INGREDIENT,
   PLASMA_INGREDIENT,
   RED_GOBLIN_EGG_INGREDIENT,
   REFINED_DIAMOND_INGREDIENT,
@@ -88,28 +98,26 @@ import {
   REFINED_TUNGSTEN_INGREDIENT,
   REFINED_UMBER_INGREDIENT,
   REINFORCED_CHISEL_INGREDIENT,
-  ROBOTRON_REFLECTOR_INGREDIENT,
   RUBY_DRILL_TX15_INGREDIENT,
-  RUBY_POLISHED_DRILL_ENGINE,
-  SAPPHIRE_POLISHED_DRILL_ENGINE_INGREDIENTS,
+  RUBY_POLISHED_DRILL_ENGINE_INGREDIENT,
+  SAPPHIRE_POLISHED_DRILL_ENGINE_INGREDIENT,
   SHATTERED_LOCKET_INGREDIENT,
   SLUDGE_JUICE_INGREDIENT,
   SPINE_FOSSIL_INGREDIENT,
   STARFALL_INGREDIENT,
-  SUPERLITE_MOTOR_INGREDIENT,
-  SYNTHETIC_HEART_INGREDIENT,
   TITANIUM_ARTIFACT_INGREDIENT,
   TITANIUM_DRILL_DRX355_INGREDIENT,
   TITANIUM_DRILL_DRX455_INGREDIENT,
   TITANIUM_DRILL_DRX555_INGREDIENT,
   TITANIUM_DRILL_DRX655_INGREDIENT,
   TITANIUM_INFUSED_FUEL_TANK_INGREDIENT,
+  TITANIUM_INGREDIENT,
+  TITANIUM_LANTERN_INGREDIENT,
   TITANIUM_PLATED_DRILL_ENGINE_INGREDIENT,
   TITANIUM_RING_INGREDIENT,
   TITANIUM_TALISMAN_INGREDIENT,
   TOPAZ_DRILL_KGR12_INGREDIENT,
   TREASURITE_INGREDIENT,
-  TUNGSTEN_INGREDIENT,
   TUNGSTEN_PLATE_INGREDIENT,
   TUSK_FOSSIL_INGREDIENT,
   UGLY_FOSSIL_INGREDIENT,
@@ -124,12 +132,8 @@ const refinedDiamond: ForgeItem = {
   imageName: 'Refined_Diamond',
   apiName: 'REFINED_DIAMOND',
   whereToSell: 'bazaar',
+  category: 'material',
   secondsToForge: 28800,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 2,
@@ -143,12 +147,8 @@ const refinedMithril: ForgeItem = {
   imageName: 'Refined_Mithril',
   apiName: 'REFINED_MITHRIL',
   whereToSell: 'bazaar',
+  category: 'material',
   secondsToForge: 21600,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 160,
@@ -162,12 +162,8 @@ const refinedTitanium: ForgeItem = {
   imageName: 'Refined_Titanium',
   apiName: 'REFINED_TITANIUM',
   whereToSell: 'bazaar',
+  category: 'material',
   secondsToForge: 43200,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 16,
@@ -181,12 +177,8 @@ const refinedTungsten: ForgeItem = {
   imageName: 'Refined_Tungsten',
   apiName: 'REFINED_TUNGSTEN',
   whereToSell: 'bazaar',
+  category: 'material',
   secondsToForge: 3600,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 160,
@@ -200,12 +192,8 @@ const refinedUmber: ForgeItem = {
   imageName: 'Refined_Umber',
   apiName: 'REFINED_UMBER',
   whereToSell: 'bazaar',
+  category: 'material',
   secondsToForge: 3600,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 160,
@@ -219,12 +207,8 @@ const fuelCanister: ForgeItem = {
   imageName: 'Fuel_Canister',
   apiName: 'FUEL_TANK',
   whereToSell: 'bazaar',
+  category: 'material',
   secondsToForge: 36000,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 2,
@@ -235,15 +219,11 @@ const fuelCanister: ForgeItem = {
 
 const bejeweledHandle: ForgeItem = {
   displayName: 'Bejeweled Handle',
-  imageName: 'Enchanted_Stick',
+  imageName: 'Bejeweled_Handle',
   apiName: 'BEJEWELED_HANDLE',
   whereToSell: 'bazaar',
+  category: 'material',
   secondsToForge: 30,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 3,
@@ -257,12 +237,8 @@ const drillMotor: ForgeItem = {
   imageName: 'Drill_Motor',
   apiName: 'DRILL_ENGINE',
   whereToSell: 'bazaar',
+  category: 'material',
   secondsToForge: 108000,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 1,
@@ -288,12 +264,8 @@ const goldenPlate: ForgeItem = {
   imageName: 'Golden_Plate',
   apiName: 'GOLDEN_PLATE',
   whereToSell: 'bazaar',
+  category: 'material',
   secondsToForge: 21600,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 2,
@@ -315,12 +287,8 @@ const mithrilPlate: ForgeItem = {
   imageName: 'Mithril_Plate',
   apiName: 'MITHRIL_PLATE',
   whereToSell: 'bazaar',
+  category: 'material',
   secondsToForge: 64800,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 5,
@@ -346,12 +314,8 @@ const tungstenPlate: ForgeItem = {
   imageName: 'Tungsten_Plate',
   apiName: 'TUNGSTEN_PLATE',
   whereToSell: 'bazaar',
+  category: 'material',
   secondsToForge: 10800,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 4,
@@ -369,12 +333,8 @@ const umberPlate: ForgeItem = {
   imageName: 'Umber_Plate',
   apiName: 'UMBER_PLATE',
   whereToSell: 'bazaar',
+  category: 'material',
   secondsToForge: 10800,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 4,
@@ -392,12 +352,8 @@ const gemstoneMixture: ForgeItem = {
   imageName: 'Gemstone_Mixture',
   apiName: 'GEMSTONE_MIXTURE',
   whereToSell: 'bazaar',
+  category: 'material',
   secondsToForge: 14400,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 4,
@@ -422,17 +378,13 @@ const gemstoneMixture: ForgeItem = {
   ],
 };
 
-const galciteAmalgamation: ForgeItem = {
+const glaciteAmalgamation: ForgeItem = {
   displayName: 'Glacite Amalgamation',
   imageName: 'Glacite_Amalgamation',
   apiName: 'GLACITE_AMALGAMATION',
   whereToSell: 'bazaar',
+  category: 'material',
   secondsToForge: 14400,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 4,
@@ -452,7 +404,7 @@ const galciteAmalgamation: ForgeItem = {
     },
     {
       quantity: 256,
-      item: ENCHANTED_GLACTIE_INGREDIENT,
+      item: ENCHANTED_GLACITE_INGREDIENT,
     },
   ],
 };
@@ -462,12 +414,8 @@ const perfectJasperGemstone: ForgeItem = {
   imageName: 'Perfect_Jasper_Gemstone',
   apiName: 'PERFECT_JASPER_GEM',
   whereToSell: 'bazaar',
+  category: 'gemstone',
   secondsToForge: 72000,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 5,
@@ -481,12 +429,8 @@ const perfectRubyGemstone: ForgeItem = {
   imageName: 'Perfect_Ruby_Gemstone',
   apiName: 'PERFECT_RUBY_GEM',
   whereToSell: 'bazaar',
+  category: 'gemstone',
   secondsToForge: 72000,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 5,
@@ -500,12 +444,8 @@ const perfectJadeGemstone: ForgeItem = {
   imageName: 'Perfect_Jade_Gemstone',
   apiName: 'PERFECT_JADE_GEM',
   whereToSell: 'bazaar',
+  category: 'gemstone',
   secondsToForge: 72000,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 5,
@@ -519,12 +459,8 @@ const perfectSapphireGemstone: ForgeItem = {
   imageName: 'Perfect_Sapphire_Gemstone',
   apiName: 'PERFECT_SAPPHIRE_GEM',
   whereToSell: 'bazaar',
+  category: 'gemstone',
   secondsToForge: 72000,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 5,
@@ -538,12 +474,8 @@ const perfectAmberGemstone: ForgeItem = {
   imageName: 'Perfect_Amber_Gemstone',
   apiName: 'PERFECT_AMBER_GEM',
   whereToSell: 'bazaar',
+  category: 'gemstone',
   secondsToForge: 72000,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 5,
@@ -557,12 +489,8 @@ const perfectTopazGemstone: ForgeItem = {
   imageName: 'Perfect_Topaz_Gemstone',
   apiName: 'PERFECT_TOPAZ_GEM',
   whereToSell: 'bazaar',
+  category: 'gemstone',
   secondsToForge: 72000,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 5,
@@ -576,12 +504,8 @@ const perfectAmethystGemstone: ForgeItem = {
   imageName: 'Perfect_Amethyst_Gemstone',
   apiName: 'PERFECT_AMETHYST_GEM',
   whereToSell: 'bazaar',
+  category: 'gemstone',
   secondsToForge: 72000,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 5,
@@ -595,12 +519,8 @@ const perfectOpalGemstone: ForgeItem = {
   imageName: 'Perfect_Opal_Gemstone',
   apiName: 'PERFECT_OPAL_GEM',
   whereToSell: 'bazaar',
+  category: 'gemstone',
   secondsToForge: 72000,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 5,
@@ -614,12 +534,8 @@ const perfectOnyxGemstone: ForgeItem = {
   imageName: 'Perfect_Onyx_Gemstone',
   apiName: 'PERFECT_ONYX_GEM',
   whereToSell: 'bazaar',
+  category: 'gemstone',
   secondsToForge: 72000,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 5,
@@ -633,12 +549,8 @@ const perfectCitrineGemstone: ForgeItem = {
   imageName: 'Perfect_Citrine_Gemstone',
   apiName: 'PERFECT_CITRINE_GEM',
   whereToSell: 'bazaar',
+  category: 'gemstone',
   secondsToForge: 72000,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 5,
@@ -652,12 +564,8 @@ const perfectAquamarineGemstone: ForgeItem = {
   imageName: 'Perfect_Aquamarine_Gemstone',
   apiName: 'PERFECT_AQUAMARINE_GEM',
   whereToSell: 'bazaar',
+  category: 'gemstone',
   secondsToForge: 72000,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 5,
@@ -671,12 +579,8 @@ const perfectPeridotGemstone: ForgeItem = {
   imageName: 'Perfect_Peridot_Gemstone',
   apiName: 'PERFECT_PERIDOT_GEM',
   whereToSell: 'bazaar',
+  category: 'gemstone',
   secondsToForge: 72000,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 5,
@@ -690,12 +594,8 @@ const perfectPlate: ForgeItem = {
   imageName: 'Perfect_Plate',
   apiName: 'PERFECT_PLATE',
   whereToSell: 'bazaar',
-  secondsToForge: 21600,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
+  category: 'material',
+  secondsToForge: 1800,
   ingredients: [
     {
       quantity: 1,
@@ -712,44 +612,13 @@ const perfectPlate: ForgeItem = {
   ],
 };
 
-const mithrilPickaxe: ForgeItem = {
-  displayName: 'Mithril Pickaxe',
-  imageName: 'Enchanted_Diamond_Pickaxe',
-  apiName: 'Mithril Pickaxe',
-  whereToSell: 'auction',
-  secondsToForge: 2700,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
-  ingredients: [
-    {
-      quantity: 64,
-      item: ENCHANTED_MITHRIL_INGREDIENT,
-    },
-    {
-      quantity: 1,
-      item: BEJEWELED_HANDLE_INGREDIENT,
-    },
-    {
-      quantity: 10,
-      item: ENCHANTED_GOLD_INGREDIENT,
-    },
-  ],
-};
-
 const beaconII: ForgeItem = {
   displayName: 'Beacon II',
   imageName: 'Enchanted_Beacon',
   apiName: 'Beacon II',
   whereToSell: 'auction',
+  category: 'other',
   secondsToForge: 72000,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 1,
@@ -767,12 +636,8 @@ const titaniumTalisman: ForgeItem = {
   imageName: 'Titanium_Talisman',
   apiName: 'Titanium Talisman',
   whereToSell: 'auction',
+  category: 'accessory',
   secondsToForge: 50400,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 2,
@@ -786,12 +651,8 @@ const diamonite: ForgeItem = {
   imageName: 'Diamonite',
   apiName: 'DIAMONITE',
   whereToSell: 'bazaar',
+  category: 'reforge',
   secondsToForge: 21600,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 3,
@@ -805,12 +666,8 @@ const pocketIceberg: ForgeItem = {
   imageName: 'Pocket_Iceberg',
   apiName: 'POCKET_ICEBERG',
   whereToSell: 'bazaar',
+  category: 'reforge',
   secondsToForge: 21600,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 5,
@@ -824,12 +681,8 @@ const powerCrystal: ForgeItem = {
   imageName: 'Enchanted_Nether_Star',
   apiName: 'POWER_CRYSTAL',
   whereToSell: 'bazaar',
+  category: 'material',
   secondsToForge: 7200,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 256,
@@ -843,12 +696,8 @@ const bejeweledCollar: ForgeItem = {
   imageName: 'Bejeweled_Collar',
   apiName: 'Bejeweled Collar',
   whereToSell: 'auction',
+  category: 'other',
   secondsToForge: 7200,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 1,
@@ -866,12 +715,8 @@ const mithrilGauntlet: ForgeItem = {
   imageName: 'Mithril_Gauntlet',
   apiName: 'Mithril Gauntlet',
   whereToSell: 'auction',
+  category: 'equipment',
   secondsToForge: 3600,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 3,
@@ -885,12 +730,8 @@ const mithrilBelt: ForgeItem = {
   imageName: 'Mithril_Belt',
   apiName: 'Mithril Belt',
   whereToSell: 'auction',
+  category: 'equipment',
   secondsToForge: 3600,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 3,
@@ -904,12 +745,8 @@ const mithrilCloak: ForgeItem = {
   imageName: 'Mithril_Cloak',
   apiName: 'Mithril Cloak',
   whereToSell: 'auction',
+  category: 'equipment',
   secondsToForge: 3600,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 3,
@@ -923,12 +760,8 @@ const mithrilNecklace: ForgeItem = {
   imageName: 'Mithril_Necklace',
   apiName: 'Mithril Necklace',
   whereToSell: 'auction',
+  category: 'equipment',
   secondsToForge: 3600,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 3,
@@ -937,40 +770,13 @@ const mithrilNecklace: ForgeItem = {
   ],
 };
 
-const chisel: ForgeItem = {
-  displayName: 'Chisel',
-  imageName: 'Armor_Stand',
-  apiName: 'Chisel',
-  whereToSell: 'auction',
-  secondsToForge: 30,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
-  ingredients: [
-    {
-      quantity: 1,
-      item: BEJEWELED_HANDLE_INGREDIENT,
-    },
-    {
-      quantity: 64,
-      item: TUNGSTEN_INGREDIENT,
-    },
-  ],
-};
-
 const tungstenKey: ForgeItem = {
   displayName: 'Tungsten Key',
-  imageName: 'Enchanted_Lever',
+  imageName: 'Tungsten_Key',
   apiName: 'TUNGSTEN_KEY',
   whereToSell: 'bazaar',
-  secondsToForge: 1800,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
+  category: 'material',
+  secondsToForge: 30,
   ingredients: [
     {
       quantity: 1,
@@ -985,15 +791,11 @@ const tungstenKey: ForgeItem = {
 
 const umberKey: ForgeItem = {
   displayName: 'Umber Key',
-  imageName: 'Enchanted_Dead_Bush',
+  imageName: 'Umber_Key',
   apiName: 'UMBER_KEY',
   whereToSell: 'bazaar',
-  secondsToForge: 1800,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
+  category: 'material',
+  secondsToForge: 30,
   ingredients: [
     {
       quantity: 1,
@@ -1011,12 +813,8 @@ const frigidHusk: ForgeItem = {
   imageName: 'Frigid_Husk',
   apiName: 'FRIGID_HUSK',
   whereToSell: 'bazaar',
+  category: 'reforge',
   secondsToForge: 21600,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 4,
@@ -1029,48 +827,13 @@ const frigidHusk: ForgeItem = {
   ],
 };
 
-const refinedMithrilPickaxe: ForgeItem = {
-  displayName: 'Refined Mithril Pickaxe',
-  imageName: 'Enchanted_Diamond_Pickaxe',
-  apiName: 'Refined Mithril Pickaxe',
-  whereToSell: 'auction',
-  secondsToForge: 79200,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
-  ingredients: [
-    {
-      quantity: 3,
-      item: REFINED_MITHRIL_INGREDIENT,
-    },
-    {
-      quantity: 2,
-      item: BEJEWELED_HANDLE_INGREDIENT,
-    },
-    {
-      quantity: 30,
-      item: ENCHANTED_GOLD_INGREDIENT,
-    },
-    {
-      quantity: 1,
-      item: REFINED_DIAMOND_INGREDIENT,
-    },
-  ],
-};
-
 const mithrilDrillSXR226: ForgeItem = {
   displayName: 'Mithril Drill SX-R226',
-  imageName: 'Enchanted_Prismarine_Shard',
+  imageName: 'Mithril_Drill_SX-R226',
   apiName: 'Mithril Drill SX-R226',
   whereToSell: 'auction',
+  category: 'tool',
   secondsToForge: 14400,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 1,
@@ -1092,12 +855,8 @@ const mithrilInfusedFuelTank: ForgeItem = {
   imageName: 'Mithril-Infused_Fuel_Tank',
   apiName: 'Mithril-Infused Fuel Tank',
   whereToSell: 'auction',
-  secondsToForge: 72000,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
+  category: 'drillPart',
+  secondsToForge: 86400,
   ingredients: [
     {
       quantity: 5,
@@ -1114,25 +873,21 @@ const mithrilInfusedFuelTank: ForgeItem = {
   ],
 };
 
-const mithrilPlatedFuelDrillEngine: ForgeItem = {
+const mithrilPlatedDrillEngine: ForgeItem = {
   displayName: 'Mithril-Plated Drill Engine',
   imageName: 'Mithril-Plated_Drill_Engine',
   apiName: 'Mithril-Plated Drill Engine',
   whereToSell: 'auction',
-  secondsToForge: 54000,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
+  category: 'drillPart',
+  secondsToForge: 86400,
   ingredients: [
     {
-      quantity: 3,
-      item: REFINED_MITHRIL_INGREDIENT,
+      quantity: 1,
+      item: MITHRIL_PLATE_INGREDIENT,
     },
     {
       quantity: 2,
-      item: FUEL_CANISTER_INGREDIENT,
+      item: DRILL_MOTOR_INGREDIENT,
     },
   ],
 };
@@ -1142,12 +897,8 @@ const beaconIII: ForgeItem = {
   imageName: 'Enchanted_Beacon',
   apiName: 'Beacon III',
   whereToSell: 'auction',
+  category: 'other',
   secondsToForge: 108000,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 1,
@@ -1165,12 +916,8 @@ const titaniumRing: ForgeItem = {
   imageName: 'Titanium_Ring',
   apiName: 'Titanium Ring',
   whereToSell: 'auction',
+  category: 'accessory',
   secondsToForge: 72000,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 6,
@@ -1188,12 +935,8 @@ const pureMithril: ForgeItem = {
   imageName: 'Pure_Mithril',
   apiName: 'PURE_MITHRIL',
   whereToSell: 'bazaar',
+  category: 'reforge',
   secondsToForge: 21600,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 2,
@@ -1207,12 +950,8 @@ const titaniumTesseract: ForgeItem = {
   imageName: 'Titanium_Tesseract',
   apiName: 'TITANIUM_TESSERACT',
   whereToSell: 'bazaar',
+  category: 'reforge',
   secondsToForge: 21600,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 1,
@@ -1230,12 +969,8 @@ const dwarvenGeode: ForgeItem = {
   imageName: 'Dwarven_Geode',
   apiName: 'ROCK_GEMSTONE',
   whereToSell: 'bazaar',
+  category: 'reforge',
   secondsToForge: 21600,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 128,
@@ -1253,12 +988,8 @@ const petrifiedStarfall: ForgeItem = {
   imageName: 'Petrified_Starfall',
   apiName: 'PETRIFIED_STARFALL',
   whereToSell: 'bazaar',
+  category: 'reforge',
   secondsToForge: 21600,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 512,
@@ -1272,20 +1003,20 @@ const pestoGoblinOmelette: ForgeItem = {
   imageName: 'Pesto_Goblin_Omelette',
   apiName: 'Pesto Goblin Omelette',
   whereToSell: 'auction',
-  secondsToForge: 72000,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
+  category: 'drillPart',
+  secondsToForge: 64800,
   ingredients: [
     {
-      quantity: 99,
+      quantity: 96,
       item: GREEN_GOBLIN_EGG_INGREDIENT,
     },
     {
       quantity: 1,
-      item: FINE_JADE_GEMSTONE_INGREDIENT,
+      item: FLAWLESS_JADE_GEMSTONE_INGREDIENT,
+    },
+    {
+      quantity: 1,
+      item: GOBLIN_OMELETTE_INGREDIENT,
     },
   ],
 };
@@ -1293,14 +1024,10 @@ const pestoGoblinOmelette: ForgeItem = {
 const ammonite: ForgeItem = {
   displayName: 'Ammonite Pet',
   imageName: 'Ammonite_Pet',
-  apiName: '[Lvl 1] Ammonite',
+  apiName: 'Ammonite Pet',
   whereToSell: 'auction',
+  category: 'pet',
   secondsToForge: 259200,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 1,
@@ -1315,15 +1042,11 @@ const ammonite: ForgeItem = {
 
 const rubyDrillTX15: ForgeItem = {
   displayName: 'Ruby Drill TX-15',
-  imageName: 'Enchanted_Prismarine_Shard',
+  imageName: 'Ruby_Drill_TX-15',
   apiName: 'Ruby Drill TX-15',
   whereToSell: 'auction',
-  secondsToForge: 3600,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
+  category: 'tool',
+  secondsToForge: 14400,
   ingredients: [
     {
       quantity: 1,
@@ -1345,12 +1068,8 @@ const titaniumGauntlet: ForgeItem = {
   imageName: 'Titanium_Gauntlet',
   apiName: 'Titanium Gauntlet',
   whereToSell: 'auction',
+  category: 'equipment',
   secondsToForge: 16200,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 16,
@@ -1372,12 +1091,8 @@ const titaniumBelt: ForgeItem = {
   imageName: 'Titanium_Belt',
   apiName: 'Titanium Belt',
   whereToSell: 'auction',
+  category: 'equipment',
   secondsToForge: 16200,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 16,
@@ -1399,12 +1114,8 @@ const titaniumCloak: ForgeItem = {
   imageName: 'Titanium_Cloak',
   apiName: 'Titanium Cloak',
   whereToSell: 'auction',
+  category: 'equipment',
   secondsToForge: 16200,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 16,
@@ -1426,12 +1137,8 @@ const titaniumNecklace: ForgeItem = {
   imageName: 'Titanium_Necklace',
   apiName: 'Titanium Necklace',
   whereToSell: 'auction',
+  category: 'equipment',
   secondsToForge: 16200,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 16,
@@ -1451,14 +1158,10 @@ const titaniumNecklace: ForgeItem = {
 const mole: ForgeItem = {
   displayName: 'Mole Pet',
   imageName: 'Mole_Pet',
-  apiName: '[Lvl 1] Mole',
+  apiName: 'Mole Pet',
   whereToSell: 'auction',
+  category: 'pet',
   secondsToForge: 259200,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 1,
@@ -1473,22 +1176,18 @@ const mole: ForgeItem = {
 
 const mithrilDrillSXR326: ForgeItem = {
   displayName: 'Mithril Drill SX-R326',
-  imageName: 'Enchanted_Prismarine_Shard',
+  imageName: 'Mithril_Drill_SX-R326',
   apiName: 'Mithril Drill SX-R326',
   whereToSell: 'auction',
+  category: 'tool',
   secondsToForge: 30,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 1,
       item: MITHRIL_DRILL_SXR226_INGREDIENT,
     },
     {
-      quantity: 5,
+      quantity: 1,
       item: GOLDEN_PLATE_INGREDIENT,
     },
     {
@@ -1503,28 +1202,20 @@ const titaniumPlatedDrillEngine: ForgeItem = {
   imageName: 'Titanium-Plated_Drill_Engine',
   apiName: 'Titanium-Plated Drill Engine',
   whereToSell: 'auction',
-  secondsToForge: 108000,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
+  category: 'drillPart',
+  secondsToForge: 30,
   ingredients: [
     {
-      quantity: 10,
-      item: DRILL_MOTOR_INGREDIENT,
+      quantity: 1,
+      item: MITHRIL_PLATED_DRILL_ENGINE_INGREDIENT,
     },
     {
-      quantity: 5,
-      item: PLASMA_INGREDIENT,
-    },
-    {
-      quantity: 4,
-      item: MITHRIL_PLATE_INGREDIENT,
-    },
-    {
-      quantity: 5,
+      quantity: 8,
       item: REFINED_TITANIUM_INGREDIENT,
+    },
+    {
+      quantity: 2,
+      item: DRILL_MOTOR_INGREDIENT,
     },
   ],
 };
@@ -1534,15 +1225,11 @@ const goblinOmelette: ForgeItem = {
   imageName: 'Goblin_Omelette',
   apiName: 'Goblin Omelette',
   whereToSell: 'auction',
+  category: 'drillPart',
   secondsToForge: 64800,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
-      quantity: 99,
+      quantity: 96,
       item: GOBLIN_EGG_INGREDIENT,
     },
   ],
@@ -1553,12 +1240,8 @@ const beaconIV: ForgeItem = {
   imageName: 'Enchanted_Beacon',
   apiName: 'Beacon IV',
   whereToSell: 'auction',
+  category: 'other',
   secondsToForge: 144000,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 1,
@@ -1580,12 +1263,8 @@ const titaniumArtifact: ForgeItem = {
   imageName: 'Titanium_Artifact',
   apiName: 'Titanium Artifact',
   whereToSell: 'auction',
+  category: 'accessory',
   secondsToForge: 129600,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 12,
@@ -1603,12 +1282,8 @@ const scorchedTopaz: ForgeItem = {
   imageName: 'Scorched_Topaz',
   apiName: 'HOT_STUFF',
   whereToSell: 'bazaar',
+  category: 'reforge',
   secondsToForge: 21600,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 128,
@@ -1626,35 +1301,31 @@ const sunnySideGoblinOmelette: ForgeItem = {
   imageName: 'Sunny_Side_Goblin_Omelette',
   apiName: 'Sunny Side Goblin Omelette',
   whereToSell: 'auction',
-  secondsToForge: 72000,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
+  category: 'drillPart',
+  secondsToForge: 64800,
   ingredients: [
     {
-      quantity: 99,
+      quantity: 96,
       item: YELLOW_GOBLIN_EGG_INGREDIENT,
     },
     {
       quantity: 1,
-      item: FINE_TOPAZ_GEMSTONE_INGREDIENT,
+      item: FLAWLESS_TOPAZ_GEMSTONE_INGREDIENT,
+    },
+    {
+      quantity: 1,
+      item: GOBLIN_OMELETTE_INGREDIENT,
     },
   ],
 };
 
 const gemstoneDrillLT522: ForgeItem = {
   displayName: 'Gemstone Drill LT-522',
-  imageName: 'Enchanted_Prismarine_Shard',
+  imageName: 'Gemstone_Drill_LT-522',
   apiName: 'Gemstone Drill LT-522',
   whereToSell: 'auction',
+  category: 'tool',
   secondsToForge: 30,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 1,
@@ -1672,16 +1343,12 @@ const gleamingCrystal: ForgeItem = {
   imageName: 'Gleaming_Crystal',
   apiName: 'GLEAMING_CRYSTAL',
   whereToSell: 'bazaar',
+  category: 'reforge',
   secondsToForge: 21600,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 32,
-      item: RUBY_DRILL_TX15_INGREDIENT,
+      item: GLOSSY_GEMSTONE_INGREDIENT,
     },
     {
       quantity: 1,
@@ -1696,15 +1363,11 @@ const gleamingCrystal: ForgeItem = {
 
 const titaniumDrillDRX355: ForgeItem = {
   displayName: 'Titanium Drill DR-X355',
-  imageName: 'Enchanted_Prismarine_Shard',
+  imageName: 'Titanium_Drill_DR-X355',
   apiName: 'Titanium Drill DR-X355',
   whereToSell: 'auction',
-  secondsToForge: 230400,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
+  category: 'tool',
+  secondsToForge: 14400,
   ingredients: [
     {
       quantity: 1,
@@ -1719,11 +1382,11 @@ const titaniumDrillDRX355: ForgeItem = {
       item: GOLDEN_PLATE_INGREDIENT,
     },
     {
-      quantity: 10,
+      quantity: 8,
       item: REFINED_TITANIUM_INGREDIENT,
     },
     {
-      quantity: 10,
+      quantity: 8,
       item: REFINED_MITHRIL_INGREDIENT,
     },
   ],
@@ -1731,15 +1394,11 @@ const titaniumDrillDRX355: ForgeItem = {
 
 const titaniumDrillDRX455: ForgeItem = {
   displayName: 'Titanium Drill DR-X455',
-  imageName: 'Enchanted_Prismarine_Shard',
+  imageName: 'Titanium_Drill_DR-X455',
   apiName: 'Titanium Drill DR-X455',
   whereToSell: 'auction',
+  category: 'tool',
   secondsToForge: 30,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 1,
@@ -1750,11 +1409,11 @@ const titaniumDrillDRX455: ForgeItem = {
       item: REFINED_DIAMOND_INGREDIENT,
     },
     {
-      quantity: 16,
+      quantity: 12,
       item: REFINED_TITANIUM_INGREDIENT,
     },
     {
-      quantity: 6,
+      quantity: 5,
       item: MITHRIL_PLATE_INGREDIENT,
     },
   ],
@@ -1762,15 +1421,11 @@ const titaniumDrillDRX455: ForgeItem = {
 
 const titaniumDrillDRX555: ForgeItem = {
   displayName: 'Titanium Drill DR-X555',
-  imageName: 'Enchanted_Prismarine_Shard',
+  imageName: 'Titanium_Drill_DR-X555',
   apiName: 'Titanium Drill DR-X555',
   whereToSell: 'auction',
+  category: 'tool',
   secondsToForge: 30,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 1,
@@ -1781,7 +1436,7 @@ const titaniumDrillDRX555: ForgeItem = {
       item: REFINED_DIAMOND_INGREDIENT,
     },
     {
-      quantity: 32,
+      quantity: 16,
       item: REFINED_TITANIUM_INGREDIENT,
     },
     {
@@ -1789,7 +1444,7 @@ const titaniumDrillDRX555: ForgeItem = {
       item: ENCHANTED_IRON_BLOCK_INGREDIENT,
     },
     {
-      quantity: 15,
+      quantity: 10,
       item: MITHRIL_PLATE_INGREDIENT,
     },
     {
@@ -1804,12 +1459,8 @@ const titaniumInfusedFuelTank: ForgeItem = {
   imageName: 'Titanium-Infused_Fuel_Tank',
   apiName: 'Titanium-Infused Fuel Tank',
   whereToSell: 'auction',
-  secondsToForge: 90000,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
+  category: 'drillPart',
+  secondsToForge: 30,
   ingredients: [
     {
       quantity: 1,
@@ -1835,12 +1486,8 @@ const beaconV: ForgeItem = {
   imageName: 'Enchanted_Beacon',
   apiName: 'Beacon V',
   whereToSell: 'auction',
+  category: 'other',
   secondsToForge: 180000,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 1,
@@ -1862,12 +1509,8 @@ const titaniumRelic: ForgeItem = {
   imageName: 'Titanium_Relic',
   apiName: 'Titanium Relic',
   whereToSell: 'auction',
+  category: 'accessory',
   secondsToForge: 259200,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 1,
@@ -1885,20 +1528,20 @@ const spicyGoblinOmelette: ForgeItem = {
   imageName: 'Spicy_Goblin_Omelette',
   apiName: 'Spicy Goblin Omelette',
   whereToSell: 'auction',
-  secondsToForge: 72000,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
+  category: 'drillPart',
+  secondsToForge: 64800,
   ingredients: [
     {
-      quantity: 99,
+      quantity: 96,
       item: RED_GOBLIN_EGG_INGREDIENT,
     },
     {
       quantity: 1,
       item: FLAWLESS_RUBY_GEMSTONE_INGREDIENT,
+    },
+    {
+      quantity: 1,
+      item: GOBLIN_OMELETTE_INGREDIENT,
     },
   ],
 };
@@ -1908,12 +1551,8 @@ const gemstoneChamber: ForgeItem = {
   imageName: 'Gemstone_Chamber',
   apiName: 'Gemstone Chamber',
   whereToSell: 'auction',
+  category: 'other',
   secondsToForge: 14400,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 100,
@@ -1932,15 +1571,11 @@ const gemstoneChamber: ForgeItem = {
 
 const topazDrillKGR12: ForgeItem = {
   displayName: 'Topaz Drill KGR-12',
-  imageName: 'Enchanted_Prismarine_Shard',
+  imageName: 'Topaz_Drill_KGR-12',
   apiName: 'Topaz Drill KGR-12',
   whereToSell: 'auction',
+  category: 'tool',
   secondsToForge: 30,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 1,
@@ -1955,7 +1590,7 @@ const topazDrillKGR12: ForgeItem = {
       item: GEMSTONE_MIXTURE_INGREDIENT,
     },
     {
-      quantity: 5,
+      quantity: 8,
       item: MAGMA_CORE_INGREDIENT,
     },
   ],
@@ -1966,24 +1601,24 @@ const rubyPolishedDrillEngine: ForgeItem = {
   imageName: 'Ruby-Polished_Drill_Engine',
   apiName: 'Ruby-Polished Drill Engine',
   whereToSell: 'auction',
-  secondsToForge: 72000,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
+  category: 'drillPart',
+  secondsToForge: 30,
   ingredients: [
     {
       quantity: 1,
-      item: MITHRIL_PLATED_DRILL_ENGINE_INGREDIENT,
+      item: TITANIUM_PLATED_DRILL_ENGINE_INGREDIENT,
     },
     {
-      quantity: 10,
-      item: SUPERLITE_MOTOR_INGREDIENT,
+      quantity: 1,
+      item: PERFECT_RUBY_GEMSTONE_INGREDIENT,
     },
     {
-      quantity: 10,
-      item: FINE_RUBY_GEMSTONE_INGREDIENT,
+      quantity: 4,
+      item: PRECURSOR_APPARATUS_INGREDIENT,
+    },
+    {
+      quantity: 5,
+      item: DRILL_MOTOR_INGREDIENT,
     },
   ],
 };
@@ -1993,20 +1628,16 @@ const gemstoneFuelTank: ForgeItem = {
   imageName: 'Gemstone_Fuel_Tank',
   apiName: 'Gemstone Fuel Tank',
   whereToSell: 'auction',
-  secondsToForge: 108000,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
+  category: 'drillPart',
+  secondsToForge: 30,
   ingredients: [
     {
       quantity: 1,
       item: TITANIUM_INFUSED_FUEL_TANK_INGREDIENT,
     },
     {
-      quantity: 30,
-      item: CONTROL_SWITCH_INGREDIENT,
+      quantity: 4,
+      item: PRECURSOR_APPARATUS_INGREDIENT,
     },
     {
       quantity: 10,
@@ -2020,12 +1651,8 @@ const amethystGauntlet: ForgeItem = {
   imageName: 'Amethyst_Gauntlet',
   apiName: 'Amethyst Gauntlet',
   whereToSell: 'auction',
+  category: 'equipment',
   secondsToForge: 86400,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 32,
@@ -2043,12 +1670,8 @@ const jadeBelt: ForgeItem = {
   imageName: 'Jade_Belt',
   apiName: 'Jade Belt',
   whereToSell: 'auction',
+  category: 'equipment',
   secondsToForge: 86400,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 32,
@@ -2066,12 +1689,8 @@ const sapphireCloak: ForgeItem = {
   imageName: 'Sapphire_Cloak',
   apiName: 'Sapphire Cloak',
   whereToSell: 'auction',
+  category: 'equipment',
   secondsToForge: 86400,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 32,
@@ -2089,12 +1708,8 @@ const amberNecklace: ForgeItem = {
   imageName: 'Amber_Necklace',
   apiName: 'Amber Necklace',
   whereToSell: 'auction',
+  category: 'equipment',
   secondsToForge: 86400,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 32,
@@ -2112,35 +1727,31 @@ const blueCheeseGoblinOmelette: ForgeItem = {
   imageName: 'Blue_Cheese_Goblin_Omelette',
   apiName: 'Blue Cheese Goblin Omelette',
   whereToSell: 'auction',
-  secondsToForge: 72000,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
+  category: 'drillPart',
+  secondsToForge: 64800,
   ingredients: [
     {
-      quantity: 99,
+      quantity: 96,
       item: BLUE_GOBLIN_EGG_INGREDIENT,
     },
     {
       quantity: 1,
-      item: PERFECT_SAPPHIRE_GEMSTONE_INGREDIENT,
+      item: FLAWLESS_SAPPHIRE_GEMSTONE_INGREDIENT,
+    },
+    {
+      quantity: 1,
+      item: GOBLIN_OMELETTE_INGREDIENT,
     },
   ],
 };
 
 const titaniumDrillDRX655: ForgeItem = {
   displayName: 'Titanium Drill DR-X655',
-  imageName: 'Enchanted_Prismarine_Shard',
+  imageName: 'Titanium_Drill_DR-X655',
   apiName: 'Titanium Drill DR-X655',
   whereToSell: 'auction',
+  category: 'tool',
   secondsToForge: 30,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 1,
@@ -2163,27 +1774,23 @@ const titaniumDrillDRX655: ForgeItem = {
       item: GEMSTONE_MIXTURE_INGREDIENT,
     },
     {
-      quantity: 12,
+      quantity: 32,
       item: REFINED_TITANIUM_INGREDIENT,
     },
     {
-      quantity: 5,
+      quantity: 10,
       item: MITHRIL_PLATE_INGREDIENT,
     },
   ],
 };
 
-const jasperDillX: ForgeItem = {
+const jasperDrillX: ForgeItem = {
   displayName: 'Jasper Drill X',
-  imageName: 'Enchanted_Prismarine_Shard',
+  imageName: 'Jasper_Drill_X',
   apiName: 'Jasper Drill X',
   whereToSell: 'auction',
+  category: 'tool',
   secondsToForge: 30,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 1,
@@ -2197,6 +1804,10 @@ const jasperDillX: ForgeItem = {
       quantity: 100,
       item: TREASURITE_INGREDIENT,
     },
+    {
+      quantity: 16,
+      item: MAGMA_CORE_INGREDIENT,
+    },
   ],
 };
 
@@ -2205,28 +1816,28 @@ const sapphirePolishedDrillEngine: ForgeItem = {
   imageName: 'Sapphire-Polished_Drill_Engine',
   apiName: 'Sapphire-Polished Drill Engine',
   whereToSell: 'auction',
-  secondsToForge: 72000,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
+  category: 'drillPart',
+  secondsToForge: 30,
   ingredients: [
     {
       quantity: 1,
-      item: TITANIUM_PLATED_DRILL_ENGINE_INGREDIENT,
+      item: RUBY_POLISHED_DRILL_ENGINE_INGREDIENT,
     },
     {
-      quantity: 25,
-      item: ELECTRON_TRANSMITTER_INGREDIENT,
+      quantity: 3,
+      item: PERFECT_SAPPHIRE_GEMSTONE_INGREDIENT,
     },
     {
-      quantity: 25,
-      item: FTX_3070_INGREDIENT,
+      quantity: 8,
+      item: PRECURSOR_APPARATUS_INGREDIENT,
     },
     {
-      quantity: 20,
-      item: FINE_SAPPHIRE_GEMSTONE_INGREDIENT,
+      quantity: 16,
+      item: PLASMA_INGREDIENT,
+    },
+    {
+      quantity: 5,
+      item: DRILL_MOTOR_INGREDIENT,
     },
   ],
 };
@@ -2236,12 +1847,8 @@ const amberMaterial: ForgeItem = {
   imageName: 'Amber_Material',
   apiName: 'AMBER_MATERIAL',
   whereToSell: 'bazaar',
+  category: 'reforge',
   secondsToForge: 21600,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 12,
@@ -2256,15 +1863,11 @@ const amberMaterial: ForgeItem = {
 
 const helmetOfDivan: ForgeItem = {
   displayName: 'Helmet of Divan',
-  imageName: 'Helmet_Of_Divan',
+  imageName: 'Helmet_of_Divan',
   apiName: 'Helmet of Divan',
   whereToSell: 'auction',
-  secondsToForge: 82800,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
+  category: 'armor',
+  secondsToForge: 86400,
   ingredients: [
     {
       quantity: 5,
@@ -2286,12 +1889,8 @@ const chestplateOfDivan: ForgeItem = {
   imageName: 'Golden_Chestplate',
   apiName: 'Chestplate of Divan',
   whereToSell: 'auction',
-  secondsToForge: 82800,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
+  category: 'armor',
+  secondsToForge: 86400,
   ingredients: [
     {
       quantity: 8,
@@ -2313,12 +1912,8 @@ const leggingsOfDivan: ForgeItem = {
   imageName: 'Golden_Leggings',
   apiName: 'Leggings of Divan',
   whereToSell: 'auction',
-  secondsToForge: 82800,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
+  category: 'armor',
+  secondsToForge: 86400,
   ingredients: [
     {
       quantity: 7,
@@ -2340,12 +1935,8 @@ const bootsOfDivan: ForgeItem = {
   imageName: 'Golden_Boots',
   apiName: 'Boots of Divan',
   whereToSell: 'auction',
-  secondsToForge: 82800,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
+  category: 'armor',
+  secondsToForge: 86400,
   ingredients: [
     {
       quantity: 4,
@@ -2367,28 +1958,28 @@ const amberPolishedDrillEngine: ForgeItem = {
   imageName: 'Amber-Polished_Drill_Engine',
   apiName: 'Amber-Polished Drill Engine',
   whereToSell: 'auction',
-  secondsToForge: 180000,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
+  category: 'drillPart',
+  secondsToForge: 30,
   ingredients: [
     {
       quantity: 1,
-      item: RUBY_POLISHED_DRILL_ENGINE,
+      item: SAPPHIRE_POLISHED_DRILL_ENGINE_INGREDIENT,
     },
     {
-      quantity: 1,
-      item: SAPPHIRE_POLISHED_DRILL_ENGINE_INGREDIENTS,
+      quantity: 5,
+      item: PERFECT_AMBER_GEMSTONE_INGREDIENT,
     },
     {
-      quantity: 1,
-      item: FLAWLESS_AMBER_GEMSTONE_INGREDIENT,
+      quantity: 16,
+      item: PRECURSOR_APPARATUS_INGREDIENT,
     },
     {
-      quantity: 50,
-      item: ROBOTRON_REFLECTOR_INGREDIENT,
+      quantity: 32,
+      item: PLASMA_INGREDIENT,
+    },
+    {
+      quantity: 5,
+      item: DRILL_MOTOR_INGREDIENT,
     },
   ],
 };
@@ -2398,12 +1989,8 @@ const perfectlyCutFuelTank: ForgeItem = {
   imageName: 'Perfectly-Cut_Fuel_Tank',
   apiName: 'Perfectly-Cut Fuel Tank',
   whereToSell: 'auction',
-  secondsToForge: 180000,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
+  category: 'drillPart',
+  secondsToForge: 30,
   ingredients: [
     {
       quantity: 1,
@@ -2414,27 +2001,27 @@ const perfectlyCutFuelTank: ForgeItem = {
       item: GEMSTONE_MIXTURE_INGREDIENT,
     },
     {
-      quantity: 70,
-      item: SYNTHETIC_HEART_INGREDIENT,
+      quantity: 32,
+      item: PLASMA_INGREDIENT,
+    },
+    {
+      quantity: 16,
+      item: PRECURSOR_APPARATUS_INGREDIENT,
     },
   ],
 };
 
 const divansDrill: ForgeItem = {
   displayName: "Divan's Drill",
-  imageName: 'Enchanted_Prismarine_Shard',
+  imageName: 'Divans_Drill',
   apiName: "Divan's Drill",
   whereToSell: 'auction',
-  secondsToForge: 216000,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
+  category: 'tool',
+  secondsToForge: 30,
   ingredients: [
     {
       quantity: 1,
-      item: DIVANS_ALLOY_IGNREDIENT,
+      item: DIVANS_ALLOY_INGREDIENT,
     },
     {
       quantity: 1,
@@ -2452,12 +2039,8 @@ const divansPowderCoating: ForgeItem = {
   imageName: 'Divans_Powder_Coating',
   apiName: 'DIVAN_POWDER_COATING',
   whereToSell: 'bazaar',
+  category: 'material',
   secondsToForge: 129600,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 32,
@@ -2481,14 +2064,10 @@ const divansPowderCoating: ForgeItem = {
 const trex: ForgeItem = {
   displayName: 'T-Rex Pet',
   imageName: 'T-Rex_Pet',
-  apiName: '[Lvl 1] T-Rex',
+  apiName: 'T-Rex Pet',
   whereToSell: 'auction',
+  category: 'pet',
   secondsToForge: 604800,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 1,
@@ -2504,14 +2083,10 @@ const trex: ForgeItem = {
 const mammoth: ForgeItem = {
   displayName: 'Mammoth Pet',
   imageName: 'Mammoth_Pet',
-  apiName: '[Lvl 1] Mammoth',
+  apiName: 'Mammoth Pet',
   whereToSell: 'auction',
+  category: 'pet',
   secondsToForge: 604800,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 1,
@@ -2527,14 +2102,10 @@ const mammoth: ForgeItem = {
 const spinosaurus: ForgeItem = {
   displayName: 'Spinosaurus Pet',
   imageName: 'Spinosaurus_Pet',
-  apiName: '[Lvl 1] Spinosaurus',
+  apiName: 'Spinosaurus Pet',
   whereToSell: 'auction',
+  category: 'pet',
   secondsToForge: 604800,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 1,
@@ -2550,14 +2121,10 @@ const spinosaurus: ForgeItem = {
 const penguin: ForgeItem = {
   displayName: 'Penguin Pet',
   imageName: 'Penguin_Pet',
-  apiName: '[Lvl 1] Penguin',
+  apiName: 'Penguin Pet',
   whereToSell: 'auction',
+  category: 'pet',
   secondsToForge: 604800,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 1,
@@ -2573,14 +2140,10 @@ const penguin: ForgeItem = {
 const goblin: ForgeItem = {
   displayName: 'Goblin Pet',
   imageName: 'Goblin_Pet',
-  apiName: '[Lvl 1] Goblin',
+  apiName: 'Goblin Pet',
   whereToSell: 'auction',
+  category: 'pet',
   secondsToForge: 604800,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 1,
@@ -2596,14 +2159,10 @@ const goblin: ForgeItem = {
 const ankylosaurus: ForgeItem = {
   displayName: 'Ankylosaurus Pet',
   imageName: 'Ankylosaurus_Pet',
-  apiName: '[Lvl 1] Ankylosaurus',
+  apiName: 'Ankylosaurus Pet',
   whereToSell: 'auction',
+  category: 'pet',
   secondsToForge: 604800,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 1,
@@ -2621,12 +2180,8 @@ const dwarvenHandwarmers: ForgeItem = {
   imageName: 'Dwarven_Handwarmers',
   apiName: 'Dwarven Handwarmers',
   whereToSell: 'auction',
+  category: 'equipment',
   secondsToForge: 14400,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 1,
@@ -2649,15 +2204,11 @@ const dwarvenHandwarmers: ForgeItem = {
 
 const reinforcedChisel: ForgeItem = {
   displayName: 'Reinforced Chisel',
-  imageName: 'Armor_Stand',
+  imageName: 'Reinforced_Chisel',
   apiName: 'Reinforced Chisel',
   whereToSell: 'auction',
-  secondsToForge: 43200,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
+  category: 'other',
+  secondsToForge: 30,
   ingredients: [
     {
       quantity: 1,
@@ -2680,15 +2231,11 @@ const reinforcedChisel: ForgeItem = {
 
 const glacitePlatedChisel: ForgeItem = {
   displayName: 'Glacite-Plated Chisel',
-  imageName: 'Armor_Stand',
+  imageName: 'Glacite-Plated_Chisel',
   apiName: 'Glacite-Plated Chisel',
   whereToSell: 'auction',
-  secondsToForge: 64800,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
+  category: 'other',
+  secondsToForge: 30,
   ingredients: [
     {
       quantity: 1,
@@ -2711,15 +2258,11 @@ const glacitePlatedChisel: ForgeItem = {
 
 const perfectChisel: ForgeItem = {
   displayName: 'Perfect Chisel',
-  imageName: 'Enchanted_Armor_Stand',
+  imageName: 'Perfect_Chisel',
   apiName: 'Perfect Chisel',
   whereToSell: 'auction',
-  secondsToForge: 64800,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
+  category: 'other',
+  secondsToForge: 30,
   ingredients: [
     {
       quantity: 1,
@@ -2741,12 +2284,8 @@ const dwarvenMetalTalisman: ForgeItem = {
   imageName: 'Dwarven_Metal_Talisman',
   apiName: 'Dwarven Metal Talisman',
   whereToSell: 'auction',
+  category: 'accessory',
   secondsToForge: 86400,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 4,
@@ -2768,12 +2307,8 @@ const portableCampfire: ForgeItem = {
   imageName: 'Furnace',
   apiName: 'Portable Campfire',
   whereToSell: 'auction',
+  category: 'other',
   secondsToForge: 1800,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 1,
@@ -2791,12 +2326,8 @@ const tungstenRegulator: ForgeItem = {
   imageName: 'Tungsten_Regulator',
   apiName: 'Tungsten Regulator',
   whereToSell: 'auction',
-  secondsToForge: 21600,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
+  category: 'drillPart',
+  secondsToForge: 64800,
   ingredients: [
     {
       quantity: 1,
@@ -2815,15 +2346,11 @@ const tungstenRegulator: ForgeItem = {
 
 const pendantOfDivan: ForgeItem = {
   displayName: 'Pendant of Divan',
-  imageName: 'Pendant_Of_Divan',
+  imageName: 'Pendant_of_Divan',
   apiName: 'Pendant of Divan',
   whereToSell: 'auction',
+  category: 'equipment',
   secondsToForge: 604800,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 1,
@@ -2840,40 +2367,13 @@ const pendantOfDivan: ForgeItem = {
   ],
 };
 
-// const relicOfPower: ForgeItem = {
-//   displayName: 'Relic of Power',
-//   imageName: 'Relic_Of_Power',
-//   apiName: 'Relic of Power',
-//   whereToSell: 'auction',
-//   secondsToForge: 28800,
-//   instaSellPrice: null,
-//   sellOfferPrice: null,
-//   profit: null,
-//   ingredientsPrice: null,
-//   dataIsFetched: false,
-//   ingredients: [
-//     {
-//       quantity: 1,
-//       item: ARTIFACT_OF_POWER_INGREDIENT,
-//     },
-//     {
-//       quantity: 4,
-//       item: PERFECT_PLATE_INGREDIENT,
-//     },
-//   ],
-// };
-
 const skeletonKey: ForgeItem = {
   displayName: 'Skeleton Key',
-  imageName: 'Tripwire_Hook',
+  imageName: 'Skeleton_Key',
   apiName: 'SKELETON_KEY',
   whereToSell: 'bazaar',
+  category: 'material',
   secondsToForge: 1800,
-  instaSellPrice: null,
-  sellOfferPrice: null,
-  profit: null,
-  ingredientsPrice: null,
-  dataIsFetched: false,
   ingredients: [
     {
       quantity: 1,
@@ -2882,6 +2382,259 @@ const skeletonKey: ForgeItem = {
     {
       quantity: 1,
       item: PERFECT_PLATE_INGREDIENT,
+    },
+  ],
+};
+
+const topazRod: ForgeItem = {
+  displayName: 'Topaz Rod',
+  imageName: 'Topaz_Rod',
+  apiName: 'Topaz Rod',
+  whereToSell: 'auction',
+  category: 'tool',
+  secondsToForge: 43200,
+  ingredients: [
+    {
+      quantity: 2,
+      item: FLAWLESS_TOPAZ_GEMSTONE_INGREDIENT,
+    },
+    {
+      quantity: 3,
+      item: BEJEWELED_HANDLE_INGREDIENT,
+    },
+  ],
+};
+
+const powderOfOne: ForgeItem = {
+  displayName: 'Powder of One',
+  imageName: 'Powder_of_One',
+  apiName: 'Powder of One',
+  whereToSell: 'auction',
+  category: 'accessory',
+  secondsToForge: 3600,
+  ingredients: [
+    {
+      quantity: 1,
+      item: REFINED_MITHRIL_INGREDIENT,
+    },
+    {
+      quantity: 1,
+      item: REFINED_TITANIUM_INGREDIENT,
+    },
+  ],
+};
+
+const powderOfTheFew: ForgeItem = {
+  displayName: 'Powder of the Few',
+  imageName: 'Powder_of_the_Few',
+  apiName: 'Powder of the Few',
+  whereToSell: 'auction',
+  category: 'accessory',
+  secondsToForge: 3600,
+  ingredients: [
+    {
+      quantity: 32,
+      item: REFINED_MINERAL_INGREDIENT,
+    },
+    {
+      quantity: 4,
+      item: GEMSTONE_MIXTURE_INGREDIENT,
+    },
+    {
+      quantity: 1,
+      item: POWDER_OF_ONE_INGREDIENT,
+    },
+  ],
+};
+
+const powderOfTheMany: ForgeItem = {
+  displayName: 'Powder of the Many',
+  imageName: 'Powder_of_the_Many',
+  apiName: 'Powder of the Many',
+  whereToSell: 'auction',
+  category: 'accessory',
+  secondsToForge: 21600,
+  ingredients: [
+    {
+      quantity: 4,
+      item: GLACITE_AMALGAMATION_INGREDIENT,
+    },
+    {
+      quantity: 32,
+      item: GLOSSY_GEMSTONE_INGREDIENT,
+    },
+    {
+      quantity: 1,
+      item: POWDER_OF_THE_FEW_INGREDIENT,
+    },
+  ],
+};
+
+const starfallSeasoning: ForgeItem = {
+  displayName: 'Starfall Seasoning',
+  imageName: 'Starfall_Seasoning',
+  apiName: 'Starfall Seasoning',
+  whereToSell: 'auction',
+  category: 'drillPart',
+  secondsToForge: 64800,
+  ingredients: [
+    {
+      quantity: 16,
+      item: TREASURITE_INGREDIENT,
+    },
+    {
+      quantity: 64,
+      item: STARFALL_INGREDIENT,
+    },
+  ],
+};
+
+const travelScrollToTheDwarvenForge: ForgeItem = {
+  displayName: 'Travel Scroll to the Dwarven Forge',
+  imageName: 'Empty_Map',
+  apiName: 'Travel Scroll to the Dwarven Forge',
+  whereToSell: 'auction',
+  category: 'other',
+  secondsToForge: 18000,
+  ingredients: [
+    {
+      quantity: 48,
+      item: MITHRIL_INGREDIENT,
+    },
+    {
+      quantity: 80,
+      item: TITANIUM_INGREDIENT,
+    },
+    {
+      quantity: 16,
+      item: ENCHANTED_ENDER_PEARL_INGREDIENT,
+    },
+    {
+      quantity: 25000,
+      item: COIN_INGREDIENT,
+    },
+  ],
+};
+
+const travelScrollToTheDwarvenBaseCamp: ForgeItem = {
+  displayName: 'Travel Scroll to the Dwarven Base Camp',
+  imageName: 'Empty_Map',
+  apiName: 'Travel Scroll to the Dwarven Base Camp',
+  whereToSell: 'auction',
+  category: 'other',
+  secondsToForge: 36000,
+  ingredients: [
+    {
+      quantity: 1,
+      item: FLAWLESS_ONYX_GEMSTONE_INGREDIENT,
+    },
+    {
+      quantity: 16,
+      item: ENCHANTED_ENDER_PEARL_INGREDIENT,
+    },
+    {
+      quantity: 500000,
+      item: COIN_INGREDIENT,
+    },
+  ],
+};
+
+const mithrilLantern: ForgeItem = {
+  displayName: 'Mithril Lantern',
+  imageName: 'Mithril_Lantern',
+  apiName: 'Mithril Lantern',
+  whereToSell: 'auction',
+  category: 'other',
+  secondsToForge: 1800,
+  ingredients: [
+    {
+      quantity: 1,
+      item: GOLEMHEART_LANTERN_INGREDIENT,
+    },
+    {
+      quantity: 1,
+      item: REFINED_MITHRIL_INGREDIENT,
+    },
+    {
+      quantity: 16,
+      item: ENCHANTED_EMERALD_INGREDIENT,
+    },
+  ],
+};
+
+const titaniumLantern: ForgeItem = {
+  displayName: 'Titanium Lantern',
+  imageName: 'Titanium_Lantern',
+  apiName: 'Titanium Lantern',
+  whereToSell: 'auction',
+  category: 'other',
+  secondsToForge: 14400,
+  ingredients: [
+    {
+      quantity: 1,
+      item: MITHRIL_LANTERN_INGREDIENT,
+    },
+    {
+      quantity: 2,
+      item: REFINED_TITANIUM_INGREDIENT,
+    },
+    {
+      quantity: 1,
+      item: ENCHANTED_EMERALD_BLOCK_INGREDIENT,
+    },
+  ],
+};
+
+const glaciteLantern: ForgeItem = {
+  displayName: 'Glacite Lantern',
+  imageName: 'Glacite_Lantern',
+  apiName: 'Glacite Lantern',
+  whereToSell: 'auction',
+  category: 'other',
+  secondsToForge: 43200,
+  ingredients: [
+    {
+      quantity: 1,
+      item: TITANIUM_LANTERN_INGREDIENT,
+    },
+    {
+      quantity: 4,
+      item: GLACITE_AMALGAMATION_INGREDIENT,
+    },
+    {
+      quantity: 2,
+      item: ENCHANTED_EMERALD_BLOCK_INGREDIENT,
+    },
+  ],
+};
+
+const willOWisp: ForgeItem = {
+  displayName: "Will-o'-wisp",
+  imageName: 'Will-o-wisp',
+  apiName: "Will-o'-wisp",
+  whereToSell: 'auction',
+  category: 'other',
+  secondsToForge: 86400,
+  ingredients: [
+    {
+      quantity: 1,
+      item: GLACITE_LANTERN_INGREDIENT,
+    },
+    {
+      quantity: 1,
+      item: CAGED_WISP_INGREDIENT,
+    },
+    {
+      quantity: 1,
+      item: PERFECT_PLATE_INGREDIENT,
+    },
+    {
+      quantity: 1,
+      item: EVERBURNING_FLAME_INGREDIENT,
+    },
+    {
+      quantity: 8,
+      item: ENCHANTED_EMERALD_BLOCK_INGREDIENT,
     },
   ],
 };
@@ -2900,7 +2653,7 @@ export const forgeableItems: ForgeItem[] = [
   tungstenPlate,
   umberPlate,
   gemstoneMixture,
-  galciteAmalgamation,
+  glaciteAmalgamation,
   perfectAmberGemstone,
   perfectAmethystGemstone,
   perfectAquamarineGemstone,
@@ -2914,7 +2667,6 @@ export const forgeableItems: ForgeItem[] = [
   perfectSapphireGemstone,
   perfectTopazGemstone,
   perfectPlate,
-  mithrilPickaxe,
   beaconII,
   titaniumTalisman,
   diamonite,
@@ -2925,14 +2677,12 @@ export const forgeableItems: ForgeItem[] = [
   mithrilBelt,
   mithrilCloak,
   mithrilNecklace,
-  chisel,
   tungstenKey,
   umberKey,
   frigidHusk,
-  refinedMithrilPickaxe,
   mithrilDrillSXR226,
   mithrilInfusedFuelTank,
-  mithrilPlatedFuelDrillEngine,
+  mithrilPlatedDrillEngine,
   beaconIII,
   titaniumRing,
   pureMithril,
@@ -2973,7 +2723,7 @@ export const forgeableItems: ForgeItem[] = [
   amberNecklace,
   blueCheeseGoblinOmelette,
   titaniumDrillDRX655,
-  jasperDillX,
+  jasperDrillX,
   sapphirePolishedDrillEngine,
   amberMaterial,
   helmetOfDivan,
@@ -2999,4 +2749,15 @@ export const forgeableItems: ForgeItem[] = [
   tungstenRegulator,
   pendantOfDivan,
   skeletonKey,
+  topazRod,
+  powderOfOne,
+  powderOfTheFew,
+  powderOfTheMany,
+  starfallSeasoning,
+  travelScrollToTheDwarvenForge,
+  travelScrollToTheDwarvenBaseCamp,
+  mithrilLantern,
+  titaniumLantern,
+  glaciteLantern,
+  willOWisp,
 ];

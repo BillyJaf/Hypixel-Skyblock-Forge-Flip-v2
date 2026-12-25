@@ -5,9 +5,10 @@ import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 import FilterModal from './filters/FilterModal';
-import { FilterList, Settings } from '@mui/icons-material';
+import FilterListIcon from '@mui/icons-material/FilterList';
+import SettingsIcon from '@mui/icons-material/Settings';
 import SettingsModal from './settings/SettingsModal';
-import SearchBar from './search.tsx/SearchBar';
+import SearchBar from './search/SearchBar';
 import { Tooltip } from '@mui/material';
 import RefetchBazaar from './refetch/RefetchBazaar';
 import RefetchAuction from './refetch/RefetchAuction';
@@ -18,41 +19,63 @@ const MenuBar: React.FC = () => {
 
   return (
     <>
-      <Box sx={{ flexGrow: 1 }}>
-        <AppBar position="fixed">
-          <Toolbar>
-            <Tooltip title={'Filter'}>
-              <IconButton
-                size="large"
-                edge="start"
-                color="inherit"
-                aria-label="menu"
-                sx={{ mr: 2 }}
-                onClick={() => setFilterOpen(true)}
-              >
-                <FilterList />
-              </IconButton>
-            </Tooltip>
-            <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
-              Hypixel Skyblock Forge Flipper
-            </Typography>
+      <AppBar position="sticky">
+        <Toolbar
+          sx={{
+            gap: { xs: 0.5, sm: 1.5 },
+            flexWrap: { xs: 'wrap', md: 'nowrap' },
+            py: { xs: 1, md: 0 },
+          }}
+        >
+          <Tooltip title={'Filter'}>
+            <IconButton
+              size="large"
+              edge="start"
+              color="inherit"
+              aria-label="filter items"
+              onClick={() => setFilterOpen(true)}
+            >
+              <FilterListIcon />
+            </IconButton>
+          </Tooltip>
+          <Typography
+            variant="h6"
+            component="div"
+            noWrap
+            sx={{
+              flexGrow: 1,
+              minWidth: 0,
+              fontSize: { xs: '1rem', sm: '1.25rem' },
+            }}
+          >
+            Hypixel SkyBlock Forge Flipper
+          </Typography>
+          <Box
+            sx={{
+              order: { xs: 3, md: 0 },
+              width: { xs: '100%', md: 280, lg: 340 },
+              flexShrink: 0,
+            }}
+          >
             <SearchBar />
+          </Box>
+          <Box sx={{ display: 'flex', alignItems: 'center', flexShrink: 0 }}>
             <RefetchBazaar />
             <RefetchAuction />
             <Tooltip title={'Settings'}>
               <IconButton
                 size="large"
+                edge="end"
                 color="inherit"
                 aria-label="settings"
-                sx={{ mr: 2 }}
                 onClick={() => setSettingsOpen(true)}
               >
-                <Settings />
+                <SettingsIcon />
               </IconButton>
             </Tooltip>
-          </Toolbar>
-        </AppBar>
-      </Box>
+          </Box>
+        </Toolbar>
+      </AppBar>
       {filterOpen && (
         <FilterModal filterOpen={filterOpen} setFilterOpen={setFilterOpen} />
       )}

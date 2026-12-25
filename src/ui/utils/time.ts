@@ -1,64 +1,63 @@
+export const getQuickForgeMultiplier = (quickForgeLevel: number): number => {
+  const level = Math.max(0, Math.min(20, Math.floor(quickForgeLevel)));
+  if (level <= 0) {
+    return 1;
+  }
+  if (level >= 20) {
+    return 0.7;
+  }
+  // HotM Quick Forge: 10% + 0.5% per level (10.5% at lvl 1 .. 19.5% at lvl 19), +10% bonus at lvl 20 (30%)
+  const reductionPercent = 10 + 0.5 * level;
+  return 1 - reductionPercent / 100;
+};
+
+export const getEffectiveForgeSeconds = (
+  baseSeconds: number,
+  quickForgeLevel: number,
+  coleQuickForge: boolean
+): number => {
+  if (baseSeconds <= 0 || !Number.isFinite(baseSeconds)) {
+    return 0;
+  }
+  const quickForgeMultiplier = getQuickForgeMultiplier(quickForgeLevel);
+  const coleMultiplier = coleQuickForge ? 0.75 : 1;
+  return baseSeconds * quickForgeMultiplier * coleMultiplier;
+};
+
 export const timeVisualiser = (
   numberOfSeconds: number,
-  quickForge: boolean,
+  quickForgeLevel: number,
   coleQuickForge: boolean
-) => {
-  if (quickForge) {
-    numberOfSeconds = Math.round(numberOfSeconds * 0.7);
+): string => {
+  const totalSeconds = Math.max(
+    0,
+    Math.round(
+      getEffectiveForgeSeconds(numberOfSeconds, quickForgeLevel, coleQuickForge)
+    )
+  );
+
+  if (totalSeconds === 0) {
+    return '0 Seconds';
   }
 
-  if (coleQuickForge) {
-    numberOfSeconds = Math.round(numberOfSeconds * 0.75);
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  const parts: string[] = [];
+  if (days > 0) {
+    parts.push(`${days} ${days === 1 ? 'Day' : 'Days'}`);
+  }
+  if (hours > 0) {
+    parts.push(`${hours} ${hours === 1 ? 'Hour' : 'Hours'}`);
+  }
+  if (minutes > 0) {
+    parts.push(`${minutes} ${minutes === 1 ? 'Minute' : 'Minutes'}`);
+  }
+  if (seconds > 0) {
+    parts.push(`${seconds} ${seconds === 1 ? 'Second' : 'Seconds'}`);
   }
 
-  let numberOfDays = 0;
-
-  while (numberOfSeconds >= 86400) {
-    numberOfDays += 1;
-    numberOfSeconds -= 86400;
-  }
-
-  const dayString =
-    numberOfDays > 0
-      ? numberOfDays > 1
-        ? `${numberOfDays} Days `
-        : `1 Day `
-      : '';
-
-  let numberOfHours = 0;
-
-  while (numberOfSeconds >= 3600) {
-    numberOfHours += 1;
-    numberOfSeconds -= 3600;
-  }
-
-  const hourString =
-    numberOfHours > 0
-      ? numberOfHours > 1
-        ? `${numberOfHours} Hours `
-        : `1 Hour `
-      : '';
-
-  let numberOfMinutes = 0;
-
-  while (numberOfSeconds >= 60) {
-    numberOfMinutes += 1;
-    numberOfSeconds -= 60;
-  }
-
-  const minuteString =
-    numberOfMinutes > 0
-      ? numberOfMinutes > 1
-        ? `${numberOfMinutes} Minutes `
-        : `1 Minute `
-      : '';
-
-  const secondString =
-    numberOfSeconds > 0
-      ? numberOfSeconds > 1
-        ? `${numberOfSeconds} Seconds`
-        : `1 Second`
-      : '';
-
-  return dayString + hourString + minuteString + secondString;
+  return parts.join(' ').trim();
 };

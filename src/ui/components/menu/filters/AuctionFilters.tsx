@@ -3,11 +3,11 @@ import { FormControlLabel, FormGroup, Switch } from '@mui/material';
 
 interface AuctionFilterToggles {
   includeAuctionItems: boolean;
-  setIncludeAuctionItems: (includeBazaarItems: boolean) => void;
+  setIncludeAuctionItems: (includeAuctionItems: boolean) => void;
   includePets: boolean;
-  setIncludePets: (includeGemstones: boolean) => void;
+  setIncludePets: (includePets: boolean) => void;
   includeTools: boolean;
-  setIncludeTools: (includeReforges: boolean) => void;
+  setIncludeTools: (includeTools: boolean) => void;
 }
 
 const AuctionFilters: React.FC<AuctionFilterToggles> = ({
@@ -23,36 +23,38 @@ const AuctionFilters: React.FC<AuctionFilterToggles> = ({
       control={
         <Switch
           checked={includeAuctionItems}
-          onClick={() => setIncludeAuctionItems(!includeAuctionItems)}
+          onChange={(_, checked) => setIncludeAuctionItems(checked)}
         />
       }
-      label="Include Auction Items"
+      label="Auction Items"
     />
   );
 
   const toggleIncludePets = (
     <FormControlLabel
       disabled={!includeAuctionItems}
+      sx={{ pl: 2 }}
       control={
         <Switch
           checked={includePets}
-          onClick={() => setIncludePets(!includePets)}
+          onChange={(_, checked) => setIncludePets(checked)}
         />
       }
-      label="Include Pets"
+      label="Pets"
     />
   );
 
   const toggleIncludeTools = (
     <FormControlLabel
       disabled={!includeAuctionItems}
+      sx={{ pl: 2 }}
       control={
         <Switch
           checked={includeTools}
-          onClick={() => setIncludeTools(!includeTools)}
+          onChange={(_, checked) => setIncludeTools(checked)}
         />
       }
-      label="Include Tools"
+      label="Tools"
     />
   );
 

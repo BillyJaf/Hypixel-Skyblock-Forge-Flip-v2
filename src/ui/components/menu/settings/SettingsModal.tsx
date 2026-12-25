@@ -1,27 +1,29 @@
 import React, { useState } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import { Button, Modal } from '@mui/material';
-import { useFilters } from '../../../context/FilterContext';
-import type { BuyFrom, SellTo, SortBy } from '../../../types/sort';
-import SortToggle from './SortToggle';
+import { Button, IconButton, Modal } from '@mui/material';
+import CloseIcon from '@mui/icons-material/Close';
+import { useFilters } from '../../../context/useFilters';
+import type { BazaarTaxRate, BuyFrom, SellTo } from '../../../types/sort';
 import BuyFromToggle from './BuyFromToggle';
 import SellToToggle from './SellToToggle';
 import TimeFilters from './TimeFilters';
+import TaxSettings from './TaxSettings';
 
 const mainBoxStyle = {
   position: 'absolute',
   top: '50%',
   left: '50%',
   transform: 'translate(-50%, -50%)',
-  width: 360,
-  height: 420,
+  width: { xs: 'calc(100vw - 32px)', sm: 460 },
+  maxHeight: '90vh',
+  overflowY: 'auto',
   border: '2px solid black',
   boxShadow: 24,
   p: 3,
   display: 'flex',
   flexDirection: 'column',
-  justifyContent: 'space-between',
+  gap: 2,
   alignItems: 'center',
   borderRadius: 5,
   outline: 'none',
@@ -34,16 +36,15 @@ const headerBoxStyle = {
   fontWeight: 600,
   pb: 1,
   borderBottom: '1px solid grey',
-  px: 4,
-  width: '80%',
+  width: '100%',
   display: 'flex',
-  justifyContent: 'center',
+  justifyContent: 'space-between',
   alignItems: 'center',
 };
 
 interface SettingsOpen {
   settingsOpen: boolean;
-  setSettingsOpen: (filterOpen: boolean) => void;
+  setSettingsOpen: (settingsOpen: boolean) => void;
 }
 
 const SettingsModal: React.FC<SettingsOpen> = ({
@@ -52,58 +53,87 @@ const SettingsModal: React.FC<SettingsOpen> = ({
 }: SettingsOpen) => {
   const { filters, setFilters } = useFilters();
 
-  const [quickForge, setQuickForge] = useState<boolean>(filters.quickForge);
+  const [quickForgeLevel, setQuickForgeLevel] = useState<number>(
+    filters.quickForgeLevel
+  );
   const [coleQuickForge, setColeQuickForge] = useState<boolean>(
     filters.coleQuickForge
   );
-  const [sortBy, setSortBy] = useState<SortBy>(filters.sortBy);
+  const [bazaarTaxRate, setBazaarTaxRate] = useState<BazaarTaxRate>(
+    filters.bazaarTaxRate
+  );
+  const [includeAuctionTax, setIncludeAuctionTax] = useState<boolean>(
+    filters.includeAuctionTax
+  );
   const [buyFrom, setBuyFrom] = useState<BuyFrom>(filters.buyFrom);
   const [sellTo, setSellTo] = useState<SellTo>(filters.sellTo);
 
-  const applyFilters = (
+  const applySettings = (
     <Button
       variant="contained"
       onClick={() => {
-        setFilters({
-          ...filters,
-          quickForge,
+        setFilters((prev) => ({
+          ...prev,
+          quickForgeLevel,
           coleQuickForge,
-          sortBy,
+          bazaarTaxRate,
+          includeAuctionTax,
           buyFrom,
           sellTo,
-        });
+        }));
         setSettingsOpen(false);
       }}
-      disabled={false}
     >
-      Apply Filters
+      Apply Settings
     </Button>
   );
 
   return (
-    <Modal
-      open={settingsOpen}
-      onClose={() => setSettingsOpen(false)}
-      aria-labelledby="modal-modal-title"
-      aria-describedby="modal-modal-description"
-      color="inherit"
-    >
-      <Box sx={mainBoxStyle}>
+    <Modal open={settingsOpen} onClose={() => setSettingsOpen(false)}>
+      <Box
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="settings-modal-title"
+        sx={mainBoxStyle}
+      >
         <Box sx={headerBoxStyle}>
-          <Typography variant="h6" component="div">
+          <Box sx={{ width: 32 }} aria-hidden="true" />
+          <Typography variant="h6" component="div" id="settings-modal-title">
             Settings
           </Typography>
+          <IconButton
+            aria-label="close settings"
+            onClick={() => setSettingsOpen(false)}
+            size="small"
+          >
+            <CloseIcon />
+          </IconButton>
         </Box>
         <TimeFilters
-          quickForge={quickForge}
-          setQuickForge={setQuickForge}
+          quickForgeLevel={quickForgeLevel}
+          setQuickForgeLevel={setQuickForgeLevel}
           coleQuickForge={coleQuickForge}
           setColeQuickForge={setColeQuickForge}
         />
-        <SortToggle sortBy={sortBy} setSortBy={setSortBy} />
-        <BuyFromToggle buyFrom={buyFrom} setBuyFrom={setBuyFrom} />
-        <SellToToggle sellTo={sellTo} setSellTo={setSellTo} />
-        {applyFilters}
+        <TaxSettings
+          bazaarTaxRate={bazaarTaxRate}
+          setBazaarTaxRate={setBazaarTaxRate}
+          includeAuctionTax={includeAuctionTax}
+          setIncludeAuctionTax={setIncludeAuctionTax}
+        />
+        <Box sx={{ width: '100%' }}>
+          <Typography variant="body2" sx={{ mb: 1 }}>
+            Buy From
+          </Typography>
+          <BuyFromToggle buyFrom={buyFrom} setBuyFrom={setBuyFrom} />
+        </Box>
+        <Box sx={{ width: '100%' }}>
+          <Typography variant="body2" sx={{ mb: 1 }}>
+            Sell To
+          </Typography>
+          <SellToToggle sellTo={sellTo} setSellTo={setSellTo} />
+        </Box>
+        {applySettings}
       </Box>
     </Modal>
   );

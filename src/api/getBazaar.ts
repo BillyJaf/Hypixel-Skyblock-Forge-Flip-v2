@@ -1,26 +1,34 @@
+import { fetchWithRetry } from './fetchWithRetry';
 import type { BazaarResponse, QuickStatus } from './types';
 
-export async function fetchBazaarQuickStatus() {
-  try {
-    const response = await fetch('https://api.hypixel.net/v2/skyblock/bazaar', {
-      method: 'Get',
-    });
-
-    const data = await response.json();
-    const parsedData = data as BazaarResponse;
-
-    return bazaarResponseToQuickStatus(parsedData);
-  } catch {
-    return [];
-  }
+export interface FetchBazaarOptions {
+  signal?: AbortSignal;
 }
 
-const bazaarResponseToQuickStatus = (bazaarResponse: BazaarResponse) => {
-  let quickStatus: QuickStatus[] = [];
-  if (bazaarResponse.success) {
-    Object.entries(bazaarResponse.products).forEach(([_, product]) => {
-      quickStatus.push(product.quick_status);
-    });
+export async function fetchBazaarQuickStatus(
+  options: FetchBazaarOptions = {}
+): Promise<QuickStatus[]> {
+  const { signal } = options;
+  const response = await fetchWithRetry(
+    'https://api.hypixel.net/v2/skyblock/bazaar',
+    signal
+  );
+
+  if (!response.ok) {
+    throw new Error(
+      `Failed to fetch bazaar data: ${response.status} ${response.statusText}`
+    );
   }
-  return quickStatus;
+
+  const parsedData = (await response.json()) as BazaarResponse;
+  return bazaarResponseToQuickStatus(parsedData);
+}
+
+const bazaarResponseToQuickStatus = (
+  bazaarResponse: BazaarResponse
+): QuickStatus[] => {
+  if (!bazaarResponse.success) {
+    throw new Error('Hypixel Bazaar API returned an unsuccessful response.');
+  }
+  return Object.values(bazaarResponse.products).map((p) => p.quick_status);
 };

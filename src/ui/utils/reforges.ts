@@ -16,6 +16,7 @@ export const drillReforges = [
   'Scraped',
   'Stellar',
   'Fruitful',
+  'Lively',
 ];
 
 export const armourReforges = [
@@ -46,6 +47,12 @@ export const armourReforges = [
   'Mossy',
   'Festive',
   'Groovy',
+  'Dimensional',
+  'Calcified',
+  'Candied',
+  'Coldfused',
+  'Undead',
+  'Spooky',
 ];
 
 export const equipmentReforges = [
@@ -68,4 +75,20 @@ export const equipmentReforges = [
   'Royal',
   'Blood-Soaked',
   'Blazing',
+  'Gleaming',
+  'Beady',
+  'Squeaky',
+  'Lunar',
+  'Solar',
+];
+
+export const fishingRodReforges = [
+  "Pitchin'",
+  'Chomp',
+  'Salty',
+  'Lucky',
+  'Trashy',
+  'Stiff',
+  'Treacherous',
+  'Knowledgeable',
 ];

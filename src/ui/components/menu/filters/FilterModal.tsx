@@ -1,24 +1,43 @@
 import React, { useState } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import { Button, Modal } from '@mui/material';
+import {
+  Button,
+  Divider,
+  IconButton,
+  Modal,
+  Stack,
+  ToggleButton,
+  ToggleButtonGroup,
+} from '@mui/material';
+import CloseIcon from '@mui/icons-material/Close';
 import BazaarFilters from './BazaarFilters';
-import { useFilters } from '../../../context/FilterContext';
+import { useFilters } from '../../../context/useFilters';
+import { resetItemFilters } from '../../../utils/filters';
 import AuctionFilters from './AuctionFilters';
+
+const MIN_FORGE_TIME_OPTIONS = [
+  { label: 'Any', value: 0 },
+  { label: '≥ 10m', value: 600 },
+  { label: '≥ 1h', value: 3600 },
+  { label: '≥ 6h', value: 21600 },
+  { label: '≥ 12h', value: 43200 },
+] as const;
 
 const mainBoxStyle = {
   position: 'absolute',
   top: '50%',
   left: '50%',
   transform: 'translate(-50%, -50%)',
-  width: 360,
-  height: 360,
+  width: { xs: 'calc(100vw - 32px)', sm: 480 },
+  maxHeight: '90vh',
+  overflowY: 'auto',
   border: '2px solid black',
   boxShadow: 24,
   p: 3,
   display: 'flex',
   flexDirection: 'column',
-  justifyContent: 'space-between',
+  gap: 2,
   alignItems: 'center',
   borderRadius: 5,
   outline: 'none',
@@ -31,10 +50,9 @@ const headerBoxStyle = {
   fontWeight: 600,
   pb: 1,
   borderBottom: '1px solid grey',
-  px: 4,
-  width: '80%',
+  width: '100%',
   display: 'flex',
-  justifyContent: 'center',
+  justifyContent: 'space-between',
   alignItems: 'center',
 };
 
@@ -65,59 +83,122 @@ const FilterModal: React.FC<FilterOpen> = ({
   const [includeTools, setIncludeTools] = useState<boolean>(
     filters.includeTools
   );
+  const [minForgeSeconds, setMinForgeSeconds] = useState<number>(
+    filters.minForgeSeconds
+  );
+
+  const handleResetFilters = () => {
+    const reset = resetItemFilters(filters);
+    setIncludeBazaarItems(reset.includeBazaarItems);
+    setIncludeGemstones(reset.includeGemstones);
+    setIncludeReforges(reset.includeReforges);
+    setIncludeAuctionItems(reset.includeAuctionItems);
+    setIncludePets(reset.includePets);
+    setIncludeTools(reset.includeTools);
+    setMinForgeSeconds(reset.minForgeSeconds);
+  };
 
   const applyFilters = (
-    <Button
-      variant="contained"
-      onClick={() => {
-        setFilters({
-          ...filters,
-          includeBazaarItems,
-          includeGemstones,
-          includeReforges,
-          includeAuctionItems,
-          includePets,
-          includeTools,
-          searchItem: null,
-        });
-        setFilterOpen(false);
-      }}
-      disabled={false}
-    >
-      Apply Filters
-    </Button>
+    <Stack direction="row" spacing={1.5}>
+      <Button variant="outlined" onClick={handleResetFilters}>
+        Reset Filters
+      </Button>
+      <Button
+        variant="contained"
+        onClick={() => {
+          setFilters((prev) => ({
+            ...prev,
+            includeBazaarItems,
+            includeGemstones,
+            includeReforges,
+            includeAuctionItems,
+            includePets,
+            includeTools,
+            minForgeSeconds,
+            searchItem: null,
+          }));
+          setFilterOpen(false);
+        }}
+      >
+        Apply Filters
+      </Button>
+    </Stack>
   );
 
   return (
-    <Modal
-      open={filterOpen}
-      onClose={() => setFilterOpen(false)}
-      aria-labelledby="modal-modal-title"
-      aria-describedby="modal-modal-description"
-      color="inherit"
-    >
-      <Box sx={mainBoxStyle}>
+    <Modal open={filterOpen} onClose={() => setFilterOpen(false)}>
+      <Box
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="filter-modal-title"
+        sx={mainBoxStyle}
+      >
         <Box sx={headerBoxStyle}>
-          <Typography variant="h6" component="div">
+          <Box sx={{ width: 32 }} aria-hidden="true" />
+          <Typography variant="h6" component="div" id="filter-modal-title">
             Filter Items
           </Typography>
+          <IconButton
+            aria-label="close filters"
+            onClick={() => setFilterOpen(false)}
+            size="small"
+          >
+            <CloseIcon />
+          </IconButton>
         </Box>
-        <BazaarFilters
-          includeBazaarItems={includeBazaarItems}
-          setIncludeBazaarItems={setIncludeBazaarItems}
-          includeGemstones={includeGemstones}
-          setIncludeGemstones={setIncludeGemstones}
-          includeReforges={includeReforges}
-          setIncludeReforges={setIncludeReforges}
-        />
-        <AuctionFilters
-          includeAuctionItems={includeAuctionItems}
-          setIncludeAuctionItems={setIncludeAuctionItems}
-          includePets={includePets}
-          setIncludePets={setIncludePets}
-          includeTools={includeTools}
-          setIncludeTools={setIncludeTools}
-        />
+        <Box
+          sx={{
+            width: '100%',
+            display: 'grid',
+            gridTemplateColumns: { xs: '1fr', sm: '1fr auto 1fr' },
+            gap: 2,
+          }}
+        >
+          <BazaarFilters
+            includeBazaarItems={includeBazaarItems}
+            setIncludeBazaarItems={setIncludeBazaarItems}
+            includeGemstones={includeGemstones}
+            setIncludeGemstones={setIncludeGemstones}
+            includeReforges={includeReforges}
+            setIncludeReforges={setIncludeReforges}
+          />
+          <Divider
+            orientation="vertical"
+            flexItem
+            sx={{ display: { xs: 'none', sm: 'block' } }}
+          />
+          <AuctionFilters
+            includeAuctionItems={includeAuctionItems}
+            setIncludeAuctionItems={setIncludeAuctionItems}
+            includePets={includePets}
+            setIncludePets={setIncludePets}
+            includeTools={includeTools}
+            setIncludeTools={setIncludeTools}
+          />
+        </Box>
+        <Box sx={{ width: '100%' }}>
+          <Typography variant="body2" sx={{ mb: 1 }}>
+            Minimum Forge Time
+          </Typography>
+          <ToggleButtonGroup
+            exclusive
+            fullWidth
+            size="small"
+            value={minForgeSeconds}
+            onChange={(_, value: number | null) => {
+              if (value !== null) {
+                setMinForgeSeconds(value);
+              }
+            }}
+            aria-label="minimum forge time"
+          >
+            {MIN_FORGE_TIME_OPTIONS.map((option) => (
+              <ToggleButton key={option.value} value={option.value}>
+                {option.label}
+              </ToggleButton>
+            ))}
+          </ToggleButtonGroup>
+        </Box>
         {applyFilters}
       </Box>
     </Modal>

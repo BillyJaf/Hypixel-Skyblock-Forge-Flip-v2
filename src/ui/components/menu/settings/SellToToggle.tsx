@@ -14,10 +14,13 @@ const SellToToggle: React.FC<SellToToggleProps> = ({
   return (
     <ToggleButtonGroup
       color="primary"
+      size="small"
       value={sellTo}
       exclusive
-      onChange={(_, value) => setSellTo(value)}
-      aria-label="Platform"
+      onChange={(_, value) => {
+        if (value !== null) setSellTo(value);
+      }}
+      aria-label="Sell to"
       sx={{ width: '100%' }}
     >
       <ToggleButton value="Insta Sell" sx={{ width: '100%' }}>

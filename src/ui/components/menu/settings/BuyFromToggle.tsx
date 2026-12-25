@@ -14,10 +14,13 @@ const BuyFromToggle: React.FC<BuyFromToggleProps> = ({
   return (
     <ToggleButtonGroup
       color="primary"
+      size="small"
       value={buyFrom}
       exclusive
-      onChange={(_, value) => setBuyFrom(value)}
-      aria-label="Platform"
+      onChange={(_, value) => {
+        if (value !== null) setBuyFrom(value);
+      }}
+      aria-label="Buy from"
       sx={{ width: '100%' }}
     >
       <ToggleButton value="Insta Buy" sx={{ width: '100%' }}>

@@ -39,7 +39,7 @@ export interface Auction {
   claimed_bidders: string[];
   highest_bid_amount: number;
   bids: Bid[];
-  bin: boolean;
+  bin?: boolean;
 }
 
 interface ItemBytes {
