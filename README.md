@@ -1,9 +1,14 @@
 # Hypixel SkyBlock Forge Flipper
 
-A browser-based calculator that tracks **120 Dwarven Forge recipes** in Hypixel SkyBlock — spanning materials, gemstones, reforge stones, pets, tools/drills/Topaz Rod, armor, equipment, drill parts, accessories, chisels, lanterns, and travel scrolls. It fetches live Hypixel SkyBlock v2 [Bazaar](https://api.hypixel.net/#tag/SkyBlock/paths/~1v2~1skyblock~1bazaar/get) and [Auction House](https://api.hypixel.net/#tag/SkyBlock/paths/~1v2~1skyblock~1auctions/get) BIN prices directly in the browser (**no Hypixel API key required**) and ranks the most profitable forge flips in real time.
+A browser-based calculator that tracks **120 Dwarven Forge recipes** in Hypixel SkyBlock — spanning materials, gemstones, reforge stones, pets, tools/drills/Topaz Rod, armour, equipment, drill parts, accessories, chisels, lanterns, and travel scrolls. It fetches live Hypixel SkyBlock v2 [Bazaar](https://api.hypixel.net/#tag/SkyBlock/paths/~1v2~1skyblock~1bazaar/get) and [Auction House](https://api.hypixel.net/#tag/SkyBlock/paths/~1v2~1skyblock~1auctions/get) BIN prices directly in the browser (**no Hypixel API key required**) and ranks the most profitable forge flips in real time.
 
 - **Hypixel API:** [api.hypixel.net](https://api.hypixel.net/)
-- **Original Predecessor Repo:** [Hypixel-Skyblock-Forge-Flip-Old](https://github.com/BillyJaf/Hypixel-Skyblock-Forge-Flip-Old)
+
+## Project History
+
+This repository is an AI-assisted **v2 overhaul** built on top of the original hand-built repository, [Hypixel-Skyblock-Forge-Flip](https://github.com/BillyJaf/Hypixel-Skyblock-Forge-Flip) (which itself expanded on the earlier [Hypixel-Skyblock-Forge-Flip-Old](https://github.com/BillyJaf/Hypixel-Skyblock-Forge-Flip-Old)).
+
+The original [Hypixel-Skyblock-Forge-Flip](https://github.com/BillyJaf/Hypixel-Skyblock-Forge-Flip) repository has been left untouched as a record of the simpler hand-built v1 tool.
 
 ## Key Features
 
@@ -11,7 +16,7 @@ A browser-based calculator that tracks **120 Dwarven Forge recipes** in Hypixel 
   - Fetches Bazaar data in parallel with an **8-worker paginated Auction House BIN** loader featuring live page-progress tooltips (`loaded/total pages`).
   - Automatically retries transient `429` and `5xx` responses with exponential backoff (`250ms`, `500ms`), cancels stale or unmounted requests via `AbortController`, and surfaces non-destructive error snackbars with **Retry** and **Dismiss** actions while keeping previously loaded prices visible on refresh failure.
 - **Accurate Auction Matching**
-  - Strips reforges across armor, drills, equipment, and fishing rods (`Topaz Rod`), as well as cosmetic symbols, Unicode Private Use Area glyphs, and Master Stars.
+  - Strips reforges across armour, drills, equipment, and fishing rods (`Topaz Rod`), as well as cosmetic symbols, Unicode Private Use Area glyphs, and Master Stars.
   - Filters forgeable pets to `LEGENDARY` tier only, and ignores non-BIN and claimed auctions.
 - **Zero-Order Bazaar Protection & Non-Market Costs**
   - Treats zero-order Bazaar sides as unavailable (`No Data Available`) rather than `0`.
@@ -24,10 +29,10 @@ A browser-based calculator that tracks **120 Dwarven Forge recipes** in Hypixel 
     - **AH BIN Tax:** independent toggle applying tiered listing fees (`1%` for `< 10M`, `2%` for `10M–<100M`, `2.5%` for `≥ 100M`) plus `1%` claim tax on sales above `1,000,000` coins, capped at `sellPrice - 1,000,000` to match Hypixel's `1M` floor — applied only when selling AH BIN items.
   - **Quick Sorting & Order Modes:** switch between **Profit Per Hour** and **Profit Per Forge** directly above the item grid (alongside a live filtered item counter), and configure **Buy From** (`Insta Buy` / `Buy Order`) and **Sell To** (`Insta Sell` / `Sell Offer`) in Settings.
 - **Ingredient Breakdown Modal**
-  - Click any item card (or focus it and press `Enter`/`Space`) to inspect per-ingredient quantities, color-coded market source badges (`BZ`, `AH`, `Purse`, `Free`), per-unit and subtotal costs, applicable market tax deduction, `Net Profit (Per Forge)`, and live updates as prices finish loading.
+  - Click any item card (or focus it and press `Enter`/`Space`) to inspect per-ingredient quantities, colour-coded market source badges (`BZ`, `AH`, `Purse`, `Free`), per-unit and subtotal costs, applicable market tax deduction, `Net Profit (Per Forge)`, and live updates as prices finish loading.
 - **Filtering, Search & Persistence**
   - Filter by **Bazaar Items** (with nested **Gemstones** and **Reforges** toggles) and **Auction Items** (with nested **Pets** and **Tools** toggles) in a side-by-side modal, plus **Minimum Forge Time** presets (`Any`, `≥ 10m`, `≥ 1h`, `≥ 6h`, `≥ 12h`, evaluated against effective forge time).
-  - Search any recipe via the toolbar autocomplete, reset filters in one click, and persist settings and filters automatically in `localStorage` (with backward-compatible sanitization for legacy tax settings).
+  - Search any recipe via the toolbar autocomplete, reset filters in one click, and persist settings and filters automatically in `localStorage` (with backward-compatible sanitisation for legacy tax settings).
 
 ## Tech Stack
 
@@ -69,7 +74,7 @@ Available `package.json` scripts:
 
 When you open the app, it immediately requests live data from the Hypixel SkyBlock v2 [Bazaar](https://api.hypixel.net/#tag/SkyBlock/paths/~1v2~1skyblock~1bazaar/get) and [Auction House](https://api.hypixel.net/#tag/SkyBlock/paths/~1v2~1skyblock~1auctions/get) endpoints. Bazaar prices typically appear within a second, followed shortly by Auction House BIN prices as the 8-worker loader finishes paginating.
 
-A controls bar above the grid displays the live count of matching items and lets you toggle sorting directly between **Profit Per Hour** and **Profit Per Forge**. Each card displays a `BZ` or `AH` market badge, effective forge time, compact ingredient cost, sell price, and profit (labeled `(After Tax)` whenever tax is enabled for that item's sell market).
+A controls bar above the grid displays the live count of matching items and lets you toggle sorting directly between **Profit Per Hour** and **Profit Per Forge**. Each card displays a `BZ` or `AH` market badge, effective forge time, compact ingredient cost, sell price, and profit (labelled `(After Tax)` whenever tax is enabled for that item's sell market).
 
 ![Main grid showing the controls bar with item count, inline sort toggle, and live ranked forge flips](docs/screenshots/main-grid.png)
 
@@ -92,9 +97,9 @@ Click **Apply Filters** to update the grid, or **Reset Filters** (in the modal o
 
 ### 3. Inspect the Ingredient Breakdown Modal
 
-Click any item card — or tab to it and press `Enter` or `Space` — to open its **Ingredient Breakdown** modal. The modal lists every required ingredient with its quantity, color-coded market source badge (`BZ`, `AH`, `Purse`, or `Free`), per-unit price, and subtotal, followed by total ingredient cost, product sell price, applicable market tax deduction, `Net Profit (Per Forge)`, and active sort metric. If market data is still loading when you open the modal, values update live as soon as the fetch completes.
+Click any item card — or tab to it and press `Enter` or `Space` — to open its **Ingredient Breakdown** modal. The modal lists every required ingredient with its quantity, colour-coded market source badge (`BZ`, `AH`, `Purse`, or `Free`), per-unit price, and subtotal, followed by total ingredient cost, product sell price, applicable market tax deduction, `Net Profit (Per Forge)`, and active sort metric. If market data is still loading when you open the modal, values update live as soon as the fetch completes.
 
-![Ingredient Breakdown modal showing Per Unit and Subtotal columns, color-coded source badges, tax deduction, and net profit summary](docs/screenshots/ingredient-breakdown.png)
+![Ingredient Breakdown modal showing Per Unit and Subtotal columns, colour-coded source badges, tax deduction, and net profit summary](docs/screenshots/ingredient-breakdown.png)
 
 ### 4. Configure Settings (Forge Speed, Taxes & Pricing Modes)
 

@@ -30,7 +30,7 @@ export const FiltersProvider: React.FC<{ children: React.ReactNode }> = ({
       void searchItem;
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(persisted));
     } catch {
-      // Ignore storage errors (e.g., private browsing quota)
+      // Ignore storage errors (e.g. private browsing quota)
     }
   }, [filters]);
 
