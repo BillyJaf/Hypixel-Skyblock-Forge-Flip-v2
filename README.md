@@ -6,7 +6,7 @@ A browser-based calculator that tracks **120 Dwarven Forge recipes** in Hypixel 
 
 ## Project History
 
-This repository is an AI-assisted **v2 overhaul** built on top of the original hand-built repository, [Hypixel-Skyblock-Forge-Flip](https://github.com/BillyJaf/Hypixel-Skyblock-Forge-Flip) (which itself expanded on the earlier [Hypixel-Skyblock-Forge-Flip-Old](https://github.com/BillyJaf/Hypixel-Skyblock-Forge-Flip-Old)).
+This repository is an AI-assisted **v2 overhaul** built on top of the original hand-built repository, [Hypixel-Skyblock-Forge-Flip-v1](https://github.com/BillyJaf/Hypixel-Skyblock-Forge-Flip-v1) (which itself expanded on the earlier [Hypixel-Skyblock-Forge-Flip-Old](https://github.com/BillyJaf/Hypixel-Skyblock-Forge-Flip-Old)).
 
 The original [Hypixel-Skyblock-Forge-Flip](https://github.com/BillyJaf/Hypixel-Skyblock-Forge-Flip) repository has been left untouched as a record of the simpler hand-built v1 tool.
 
